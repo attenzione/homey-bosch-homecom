@@ -62,6 +62,9 @@
   },
   "contributing": {
     "donate": {
+      "githubSponsors": {
+        "username": "attenzione"
+      },
       "paypal": {
         "username": "axeriano"
       }
