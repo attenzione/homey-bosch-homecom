@@ -1,0 +1,32 @@
+{
+  "login": {
+    "title": "Sign in to Bosch",
+    "intro": "Sign in with the Bosch account (SingleKey ID) you use in the HomeCom Easy app. The sign-in is the Bosch app's own: it ends by handing over to the Bosch app, which a browser can't open, and the app here needs the address of that last step.",
+    "signed_in": "Signed in to Bosch.",
+    "step_open": "Open the Bosch sign-in",
+    "step_open_hint": "Easiest on a computer, in Chrome: open this link in a new tab.",
+    "step_console": "On the sign-in tab, open the browser's developer tools and show the Console (in Chrome: View › Developer › JavaScript Console). Then sign in.",
+    "step_copy": "Chrome then reports \"Failed to launch 'com.bosch.tt.dashtt.pointt://app/login?code=…'\" in the Console. Copy that address, from com.bosch to the end, and paste it below within a few minutes.",
+    "redirect_label": "The address from the Console",
+    "redirect_placeholder": "com.bosch.tt.dashtt.pointt://app/login?code=…&state=…",
+    "finish": "Sign in",
+    "start_first": "Open the Bosch sign-in first.",
+    "paste_first": "Paste the address from the Console first.",
+    "copy": "Copy link",
+    "copied": "Copied"
+  },
+  "settings": {
+    "account": "Bosch account",
+    "status": "Status",
+    "devices": "Devices",
+    "none": "none yet",
+    "available": "online",
+    "unavailable": "offline",
+    "signed_out": "Not signed in",
+    "connected": "Connected",
+    "connecting": "Connecting",
+    "stopped": "Stopped",
+    "sign_out": "Sign out",
+    "sign_out_confirm": "Sign out of the Bosch account? Every Bosch device in Homey goes offline until you sign in again."
+  }
+}

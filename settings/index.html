@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .login-steps { padding-left: 1.2em; }
+    .login-steps li { margin-bottom: 12px; }
+    .login-url { width: 100%; font-family: monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+<script type="application/javascript">
+  /**
+   * The Bosch account: its status, the sign-in and the sign-out. Calls go
+   * through the app's Web API (api.ts); status changes arrive as `status`
+   * events.
+   */
+  let api;
+
+  function t(key) {
+    return api.__('settings.' + key);
+  }
+
+  function message(err) {
+    return (err && err.message) || String(err);
+  }
+
+  function call(method, path, body) {
+    return new Promise((resolve, reject) => {
+      api.api(method, path, body || null, (err, result) => (err ? reject(err) : resolve(result)));
+    });
+  }
+
+  function stateText(status) {
+    if (!status.loggedIn) return t('signed_out');
+    if (status.state === 'running') return t('connected');
+    if (status.state === 'starting') return t('connecting');
+    if (status.state === 'stopped') return t('stopped');
+    return status.message || status.state;
+  }
+
+  function render(status) {
+    document.getElementById('account').hidden = !status.loggedIn;
+    document.getElementById('login').hidden = status.loggedIn;
+    document.getElementById('state').textContent = stateText(status);
+    const problem = status.loggedIn && status.state !== 'running' && status.message ? ' · ' + status.message : '';
+    document.getElementById('problem').textContent = problem;
+    document.getElementById('devices').textContent = status.devices.length
+      ? status.devices.map((d) => d.model + ' (' + (d.available ? t('available') : t('unavailable')) + ')').join(', ')
+      : t('none');
+  }
+
+  async function refresh() {
+    try {
+      render(await call('GET', '/status'));
+    } catch (err) {
+      api.alert(message(err));
+    }
+  }
+
+  function onHomeyReady(Homey) {
+    api = Homey;
+    const url = document.getElementById('url');
+    const redirect = document.getElementById('redirect');
+    const finish = document.getElementById('finish');
+
+    document.getElementById('open').addEventListener('click', async () => {
+      try {
+        const result = await call('POST', '/login');
+        url.value = result.url;
+        document.getElementById('link').hidden = false;
+        const anchor = document.getElementById('anchor');
+        anchor.href = result.url;
+        anchor.hidden = false;
+      } catch (err) {
+        api.alert(message(err));
+      }
+    });
+
+    document.getElementById('copy').addEventListener('click', async () => {
+      url.select();
+      try {
+        await navigator.clipboard.writeText(url.value);
+      } catch (err) {
+        document.execCommand('copy');
+      }
+      document.getElementById('copy').textContent = api.__('login.copied');
+    });
+
+    finish.addEventListener('click', async () => {
+      const value = redirect.value.trim();
+      if (!value) return api.alert(api.__('login.paste_first'));
+      finish.disabled = true;
+      try {
+        render(await call('POST', '/login/complete', { redirect: value }));
+        redirect.value = '';
+        document.getElementById('link').hidden = true;
+      } catch (err) {
+        api.alert(message(err));
+      } finally {
+        finish.disabled = false;
+      }
+    });
+
+    document.getElementById('logout').addEventListener('click', () => {
+      api.confirm(t('sign_out_confirm'), 'warning', async (err, yes) => {
+        if (err || !yes) return;
+        try {
+          render(await call('POST', '/logout'));
+        } catch (e) {
+          api.alert(message(e));
+        }
+      });
+    });
+
+    api.on('status', render);
+    void refresh().then(() => api.ready());
+  }
+</script>
+
+<h1 class="homey-title" data-i18n="settings.account"></h1>
+
+<fieldset class="homey-form-fieldset">
+  <div class="homey-form-group">
+    <span class="homey-form-label" data-i18n="settings.status"></span>
+    <p><span id="state"></span><span id="problem"></span></p>
+  </div>
+  <div class="homey-form-group">
+    <span class="homey-form-label" data-i18n="settings.devices"></span>
+    <p id="devices"></p>
+  </div>
+</fieldset>
+
+<div id="account" hidden>
+  <button type="button" class="homey-button-danger-full" id="logout" data-i18n="settings.sign_out"></button>
+</div>
+
+<form class="homey-form" id="login" hidden onsubmit="return false">
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="login.title"></legend>
+    <p class="homey-subtitle" data-i18n="login.intro"></p>
+    <ol class="login-steps">
+      <li>
+        <button type="button" class="homey-button-secondary-small" id="open" data-i18n="login.step_open"></button>
+        <div id="link" hidden>
+          <p class="homey-subtitle" data-i18n="login.step_open_hint"></p>
+          <p><a id="anchor" target="_blank" rel="noopener noreferrer" hidden data-i18n="login.step_open"></a></p>
+          <textarea class="homey-form-textarea login-url" id="url" rows="3" readonly></textarea>
+          <button type="button" class="homey-button-transparent-small" id="copy" data-i18n="login.copy"></button>
+        </div>
+      </li>
+      <li data-i18n="login.step_console"></li>
+      <li data-i18n="login.step_copy"></li>
+    </ol>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="redirect" data-i18n="login.redirect_label"></label>
+      <textarea class="homey-form-textarea" id="redirect" rows="3" spellcheck="false"
+                data-i18n-placeholder="login.redirect_placeholder"></textarea>
+    </div>
+  </fieldset>
+  <button type="button" class="homey-button-primary-full" id="finish" data-i18n="login.finish"></button>
+</form>
+</body>
+</html>
