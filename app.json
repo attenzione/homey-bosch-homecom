@@ -71,6 +71,353 @@
       }
     }
   },
+  "flow": {
+    "triggers": [
+      {
+        "id": "light_ring_turned_on",
+        "title": {
+          "en": "The light ring turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_light_ring"
+          }
+        ]
+      },
+      {
+        "id": "light_ring_turned_off",
+        "title": {
+          "en": "The light ring turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_light_ring"
+          }
+        ]
+      },
+      {
+        "id": "display_turned_on",
+        "title": {
+          "en": "The display turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_display"
+          }
+        ]
+      },
+      {
+        "id": "display_turned_off",
+        "title": {
+          "en": "The display turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_display"
+          }
+        ]
+      },
+      {
+        "id": "child_lock_turned_on",
+        "title": {
+          "en": "The child lock turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_child_lock"
+          }
+        ]
+      },
+      {
+        "id": "child_lock_turned_off",
+        "title": {
+          "en": "The child lock turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_child_lock"
+          }
+        ]
+      },
+      {
+        "id": "schedule_turned_on",
+        "title": {
+          "en": "The schedule turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_schedule"
+          }
+        ]
+      },
+      {
+        "id": "schedule_turned_off",
+        "title": {
+          "en": "The schedule turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_schedule"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "light_ring_is_on",
+        "title": {
+          "en": "The light ring !{{is|isn't}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_light_ring"
+          }
+        ]
+      },
+      {
+        "id": "display_is_on",
+        "title": {
+          "en": "The display !{{is|isn't}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_display"
+          }
+        ]
+      },
+      {
+        "id": "child_lock_is_on",
+        "title": {
+          "en": "The child lock !{{is|isn't}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_child_lock"
+          }
+        ]
+      },
+      {
+        "id": "schedule_is_on",
+        "title": {
+          "en": "The schedule !{{is|isn't}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_schedule"
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "turn_light_ring_on",
+        "title": {
+          "en": "Turn the light ring on"
+        },
+        "hint": {
+          "en": "The purifier refuses while it sleeps: sleep mode keeps the light ring off."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_light_ring"
+          }
+        ]
+      },
+      {
+        "id": "turn_light_ring_off",
+        "title": {
+          "en": "Turn the light ring off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_light_ring"
+          }
+        ]
+      },
+      {
+        "id": "turn_display_on",
+        "title": {
+          "en": "Turn the display on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_display"
+          }
+        ]
+      },
+      {
+        "id": "turn_display_off",
+        "title": {
+          "en": "Turn the display off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_display"
+          }
+        ]
+      },
+      {
+        "id": "turn_child_lock_on",
+        "title": {
+          "en": "Turn the child lock on"
+        },
+        "hint": {
+          "en": "The child lock locks the buttons on the purifier."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_child_lock"
+          }
+        ]
+      },
+      {
+        "id": "turn_child_lock_off",
+        "title": {
+          "en": "Turn the child lock off"
+        },
+        "hint": {
+          "en": "The child lock locks the buttons on the purifier."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_child_lock"
+          }
+        ]
+      },
+      {
+        "id": "turn_schedule_on",
+        "title": {
+          "en": "Turn the schedule on"
+        },
+        "hint": {
+          "en": "The weekly schedule set in the Bosch app. Timers can't be set while it is on."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_schedule"
+          }
+        ]
+      },
+      {
+        "id": "turn_schedule_off",
+        "title": {
+          "en": "Turn the schedule off"
+        },
+        "hint": {
+          "en": "The weekly schedule set in the Bosch app. Timers can't be set while it is on."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_schedule"
+          }
+        ]
+      },
+      {
+        "id": "set_off_timer",
+        "title": {
+          "en": "Turn off after a while"
+        },
+        "titleFormatted": {
+          "en": "Turn off after [[hours]] hours"
+        },
+        "hint": {
+          "en": "Sets the purifier's off timer. 0 hours cancels it. The purifier refuses while its schedule is on."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_off_timer"
+          },
+          {
+            "type": "number",
+            "name": "hours",
+            "title": {
+              "en": "Hours"
+            },
+            "placeholder": {
+              "en": "2"
+            },
+            "min": 0,
+            "max": 12,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "set_on_timer",
+        "title": {
+          "en": "Turn on after a while"
+        },
+        "titleFormatted": {
+          "en": "Turn on after [[hours]] hours"
+        },
+        "hint": {
+          "en": "Sets the purifier's on timer. 0 hours cancels it. The purifier refuses while its schedule is on."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier&capabilities=homecom_on_timer"
+          },
+          {
+            "type": "number",
+            "name": "hours",
+            "title": {
+              "en": "Hours"
+            },
+            "placeholder": {
+              "en": "2"
+            },
+            "min": 0,
+            "max": 12,
+            "step": 1
+          }
+        ]
+      }
+    ]
+  },
   "drivers": [
     {
       "name": {
@@ -259,7 +606,7 @@
       "title": {
         "en": "Off timer"
       },
-      "uiComponent": "slider",
+      "uiComponent": null,
       "getable": true,
       "setable": true,
       "insights": false,
@@ -279,7 +626,7 @@
       "title": {
         "en": "On timer"
       },
-      "uiComponent": "slider",
+      "uiComponent": null,
       "getable": true,
       "setable": true,
       "insights": false,

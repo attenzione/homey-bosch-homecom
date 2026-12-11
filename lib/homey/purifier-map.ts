@@ -91,6 +91,13 @@ const BY_CAPABILITY = new Map(BINDINGS.map((b) => [b.capability, b]));
 /** Every capability this mapping can produce, in display order. */
 export const PURIFIER_CAPABILITIES: readonly string[] = BINDINGS.map((b) => b.capability);
 
+/**
+ * The switches with their own Flow cards (drivers/purifier/driver.flow.compose.json):
+ * `<name>_turned_on`, `<name>_turned_off`, `<name>_is_on`, `turn_<name>_on` and
+ * `turn_<name>_off`, for the capability `homecom_<name>`.
+ */
+export const SWITCH_CARDS: readonly string[] = ['light_ring', 'display', 'child_lock', 'schedule'];
+
 /** The capabilities for the properties a purifier has, in display order. */
 export function capabilitiesFor(properties: readonly string[]): string[] {
   return BINDINGS.filter((b) => properties.includes(b.property)).map((b) => b.capability);

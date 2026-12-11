@@ -1,0 +1,219 @@
+{
+  "triggers": [
+    {
+      "id": "light_ring_turned_on",
+      "title": {
+        "en": "The light ring turned on"
+      },
+      "$filter": "capabilities=homecom_light_ring"
+    },
+    {
+      "id": "light_ring_turned_off",
+      "title": {
+        "en": "The light ring turned off"
+      },
+      "$filter": "capabilities=homecom_light_ring"
+    },
+    {
+      "id": "display_turned_on",
+      "title": {
+        "en": "The display turned on"
+      },
+      "$filter": "capabilities=homecom_display"
+    },
+    {
+      "id": "display_turned_off",
+      "title": {
+        "en": "The display turned off"
+      },
+      "$filter": "capabilities=homecom_display"
+    },
+    {
+      "id": "child_lock_turned_on",
+      "title": {
+        "en": "The child lock turned on"
+      },
+      "$filter": "capabilities=homecom_child_lock"
+    },
+    {
+      "id": "child_lock_turned_off",
+      "title": {
+        "en": "The child lock turned off"
+      },
+      "$filter": "capabilities=homecom_child_lock"
+    },
+    {
+      "id": "schedule_turned_on",
+      "title": {
+        "en": "The schedule turned on"
+      },
+      "$filter": "capabilities=homecom_schedule"
+    },
+    {
+      "id": "schedule_turned_off",
+      "title": {
+        "en": "The schedule turned off"
+      },
+      "$filter": "capabilities=homecom_schedule"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "light_ring_is_on",
+      "title": {
+        "en": "The light ring !{{is|isn't}} on"
+      },
+      "$filter": "capabilities=homecom_light_ring"
+    },
+    {
+      "id": "display_is_on",
+      "title": {
+        "en": "The display !{{is|isn't}} on"
+      },
+      "$filter": "capabilities=homecom_display"
+    },
+    {
+      "id": "child_lock_is_on",
+      "title": {
+        "en": "The child lock !{{is|isn't}} on"
+      },
+      "$filter": "capabilities=homecom_child_lock"
+    },
+    {
+      "id": "schedule_is_on",
+      "title": {
+        "en": "The schedule !{{is|isn't}} on"
+      },
+      "$filter": "capabilities=homecom_schedule"
+    }
+  ],
+  "actions": [
+    {
+      "id": "turn_light_ring_on",
+      "title": {
+        "en": "Turn the light ring on"
+      },
+      "$filter": "capabilities=homecom_light_ring",
+      "hint": {
+        "en": "The purifier refuses while it sleeps: sleep mode keeps the light ring off."
+      }
+    },
+    {
+      "id": "turn_light_ring_off",
+      "title": {
+        "en": "Turn the light ring off"
+      },
+      "$filter": "capabilities=homecom_light_ring"
+    },
+    {
+      "id": "turn_display_on",
+      "title": {
+        "en": "Turn the display on"
+      },
+      "$filter": "capabilities=homecom_display"
+    },
+    {
+      "id": "turn_display_off",
+      "title": {
+        "en": "Turn the display off"
+      },
+      "$filter": "capabilities=homecom_display"
+    },
+    {
+      "id": "turn_child_lock_on",
+      "title": {
+        "en": "Turn the child lock on"
+      },
+      "$filter": "capabilities=homecom_child_lock",
+      "hint": {
+        "en": "The child lock locks the buttons on the purifier."
+      }
+    },
+    {
+      "id": "turn_child_lock_off",
+      "title": {
+        "en": "Turn the child lock off"
+      },
+      "$filter": "capabilities=homecom_child_lock",
+      "hint": {
+        "en": "The child lock locks the buttons on the purifier."
+      }
+    },
+    {
+      "id": "turn_schedule_on",
+      "title": {
+        "en": "Turn the schedule on"
+      },
+      "hint": {
+        "en": "The weekly schedule set in the Bosch app. Timers can't be set while it is on."
+      },
+      "$filter": "capabilities=homecom_schedule"
+    },
+    {
+      "id": "turn_schedule_off",
+      "title": {
+        "en": "Turn the schedule off"
+      },
+      "hint": {
+        "en": "The weekly schedule set in the Bosch app. Timers can't be set while it is on."
+      },
+      "$filter": "capabilities=homecom_schedule"
+    },
+    {
+      "id": "set_off_timer",
+      "title": {
+        "en": "Turn off after a while"
+      },
+      "titleFormatted": {
+        "en": "Turn off after [[hours]] hours"
+      },
+      "hint": {
+        "en": "Sets the purifier's off timer. 0 hours cancels it. The purifier refuses while its schedule is on."
+      },
+      "$filter": "capabilities=homecom_off_timer",
+      "args": [
+        {
+          "type": "number",
+          "name": "hours",
+          "title": {
+            "en": "Hours"
+          },
+          "placeholder": {
+            "en": "2"
+          },
+          "min": 0,
+          "max": 12,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "set_on_timer",
+      "title": {
+        "en": "Turn on after a while"
+      },
+      "titleFormatted": {
+        "en": "Turn on after [[hours]] hours"
+      },
+      "hint": {
+        "en": "Sets the purifier's on timer. 0 hours cancels it. The purifier refuses while its schedule is on."
+      },
+      "$filter": "capabilities=homecom_on_timer",
+      "args": [
+        {
+          "type": "number",
+          "name": "hours",
+          "title": {
+            "en": "Hours"
+          },
+          "placeholder": {
+            "en": "2"
+          },
+          "min": 0,
+          "max": 12,
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

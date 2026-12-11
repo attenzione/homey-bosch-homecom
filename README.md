@@ -21,11 +21,13 @@ undocumented cloud interface as the HomeCom Easy app. Bosch can change that at a
   - PM2.5, air quality, filter life and filter status (warning below 30 %, critical below 10 %)
   - filter reset, as a maintenance action
   - light ring, display, child lock and the weekly schedule's on/off
-  - on and off timers, up to 12 hours, in steps of an hour
+  - on and off timers, in hours, from Flows only
 - A model only gets the controls the cloud says it has.
 - Changes made on the purifier or in the Bosch app show up within seconds: the cloud
   pushes them, nothing is polled.
-- Power, mode, PM2.5, air quality and filter life have Homey's own Flow cards.
+- Flow cards for the light ring, display, child lock and schedule (turned on or off, is on,
+  turn on or off) and for the timers (turn off after, turn on after). Power, mode, PM2.5, air quality
+  and filter life have Homey's own cards.
 
 The light ring can't be switched while the purifier sleeps, and timers can't be set while
 the schedule is on. Homey shows the purifier's reason when it refuses.
