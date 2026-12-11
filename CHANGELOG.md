@@ -9,6 +9,11 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.2.1] - 2026-12-11
+
+- build: update the shipitto setup to 1.2.1 (#11)
+- docs: ask for help adding air conditioners, dehumidifiers and heat-pump water heaters (#10)
+
 ## [0.2.0] - 2026-12-11
 
 - feat: make the Bosch sign-in steps easier to follow (#9)

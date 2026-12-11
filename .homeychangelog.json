@@ -1,4 +1,7 @@
 {
+  "0.2.1": {
+    "en": "The app's page now invites owners of a Bosch air conditioner, dehumidifier or heat-pump water heater to help add it. Nothing changes for air purifiers."
+  },
   "0.2.0": {
     "en": "Flow cards for the light ring, display, child lock and schedule, and for the on and off timers. Clearer sign-in steps: the sign-in link opens in a new tab, and the steps show where to find the address to paste."
   },

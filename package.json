@@ -1,6 +1,6 @@
 {
   "name": "homey-bosch-homecom",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Homey app for Bosch HomeCom Easy air purifiers, through the Bosch cloud.",
   "license": "GPL-3.0-or-later",
