@@ -1,0 +1,45 @@
+{
+  "name": "homey-bosch-homecom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Homey app for Bosch HomeCom Easy air purifiers, through the Bosch cloud.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "imports": {
+    "#lib/*": "./lib/*",
+    "#drivers/*": "./drivers/*",
+    "#app": "./app.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "format": "dprint fmt",
+    "format:check": "dprint check",
+    "lint": "eslint .",
+    "validate": "homey app validate --level publish",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.dev.json"
+  },
+  "devDependencies": {
+    "@dprint/json": "^0.28.3",
+    "@dprint/markdown": "^0.31.1",
+    "@dprint/typescript": "^0.104.1",
+    "@eslint/js": "^10.0.1",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
+    "@types/node": "^26.6.11",
+    "dprint": "^0.66.3",
+    "dprint-plugin-yaml": "^0.6.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-homey-app": "^3.0.0",
+    "homey": "^4.6.4",
+    "homey-lib": "^2.54.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12"
+  }
+}

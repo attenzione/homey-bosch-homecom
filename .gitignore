@@ -1,0 +1,20 @@
+# Node / Homey build artifacts
+node_modules/
+.homeybuild/
+env.json
+*.log
+
+# Spike data: device captures (serials), Matter fabric storage (keys), tokens, venvs
+spikes/*/captures/
+spikes/*/matter-data*/
+spikes/*/secrets/
+spikes/*/venv/
+spikes/*/node_modules/
+__pycache__/
+
+# Local-only
+.claude/
+CLAUDE.md
+
+# OS
+.DS_Store
