@@ -6,4 +6,4 @@
   - changes made on the purifier or in the Bosch app show up within seconds
   - adding a purifier offers the sign-in when the app has none, and a purifier's Repair signs in
     again
-- chore: offer donations through GitHub Sponsors, Patreon and PayPal on the app's Homey store page
+- chore: offer donations through GitHub Sponsors and PayPal on the app's Homey store page
