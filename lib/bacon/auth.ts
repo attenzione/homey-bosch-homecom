@@ -91,16 +91,56 @@ export function jwtClaims(token: string): Record<string, unknown> {
   }
 }
 
-/** The code from a pasted redirect URL (or the bare code). */
+const REDIRECT_SCHEME = REDIRECT_URI.slice(0, REDIRECT_URI.indexOf('://') + 3);
+const REDIRECT_IN_TEXT = new RegExp(`${REDIRECT_SCHEME.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}[^\\s"'<>\`]+`, 'i');
+const ENCODED = /%3a|%3f|%3d|%26|%25/i;
+
+/**
+ * The code from what the user pasted: the redirect address, the whole Console
+ * line around it, either of them URL-encoded, or the bare code.
+ */
 export function codeFromRedirect(input: string, expectedState?: string): string {
-  const text = input.trim();
-  if (!text.includes('code=')) return text;
-  const params = new URLSearchParams(text.slice(text.indexOf('?') + 1));
+  let text = input.trim();
+  if (!text) throw new AuthError(`Paste the ${REDIRECT_SCHEME}… address first`, false);
+
+  for (let i = 0; i < 3 && ENCODED.test(text); i++) {
+    try {
+      text = decodeURIComponent(text);
+    } catch {
+      break;
+    }
+  }
+
+  // A sign-in page address (the authorize or callback URL) carries the redirect
+  // address in its `redirect_uri`, but without the code: refuse it before
+  // looking for the redirect inside.
+  if (/^https?:\/\//i.test(text)) {
+    throw new AuthError(
+      `That is the address of the sign-in page. After signing in, copy the ${REDIRECT_SCHEME}…?code=… address from the Network tab or the Console`,
+      false,
+    );
+  }
+  const embedded = REDIRECT_IN_TEXT.exec(text);
+  if (embedded) text = embedded[0];
+
+  if (!text.includes('?') && !text.includes('code=')) {
+    if (/^[\w.~-]+$/.test(text)) return text;
+    throw new AuthError(`That doesn't look like the ${REDIRECT_SCHEME}… address`, false);
+  }
+
+  const params = new URLSearchParams(text.slice(text.indexOf('?') + 1).replace(/&amp;/g, '&'));
+  const error = params.get('error');
+  if (error) {
+    throw new AuthError(`The Bosch sign-in failed: ${error} ${params.get('error_description') ?? ''}`.trim(), false);
+  }
+  const code = params.get('code');
+  if (!code) throw new AuthError('No code in that address; copy all of it', false);
   const state = params.get('state');
-  if (expectedState && state && state !== expectedState) {
+  if (expectedState && !state) throw new AuthError('The address is cut off (no state); copy all of it', false);
+  if (expectedState && state !== expectedState) {
     throw new AuthError('This redirect belongs to another login attempt; start the login again', false);
   }
-  return params.get('code') ?? '';
+  return code;
 }
 
 const REFRESH_MARGIN_MS = 60_000;

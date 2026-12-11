@@ -7,6 +7,7 @@
     [hidden] { display: none !important; }
     .login-steps { padding-left: 1.2em; }
     .login-steps li { margin-bottom: 12px; }
+    .login-open { display: inline-block; margin-bottom: 5px; font-weight: 600; text-decoration: underline; }
     .login-url { width: 100%; font-family: monospace; font-size: 12px; }
   </style>
 </head>
@@ -41,7 +42,28 @@
     return status.message || status.state;
   }
 
+  // The sign-in link is made as soon as the form shows, so it is a real link:
+  // it opens in a new tab, and the browser's "Open link in new tab" works on it.
+  let linking = false;
+
+  async function makeLink() {
+    const url = document.getElementById('url');
+    if (linking || url.value) return;
+    linking = true;
+    try {
+      const result = await call('POST', '/login');
+      url.value = result.url;
+      document.getElementById('open').href = result.url;
+      document.getElementById('link').hidden = false;
+    } catch (err) {
+      api.alert(message(err));
+    } finally {
+      linking = false;
+    }
+  }
+
   function render(status) {
+    if (!status.loggedIn) void makeLink();
     document.getElementById('account').hidden = !status.loggedIn;
     document.getElementById('login').hidden = status.loggedIn;
     document.getElementById('state').textContent = stateText(status);
@@ -66,19 +88,6 @@
     const redirect = document.getElementById('redirect');
     const finish = document.getElementById('finish');
 
-    document.getElementById('open').addEventListener('click', async () => {
-      try {
-        const result = await call('POST', '/login');
-        url.value = result.url;
-        document.getElementById('link').hidden = false;
-        const anchor = document.getElementById('anchor');
-        anchor.href = result.url;
-        anchor.hidden = false;
-      } catch (err) {
-        api.alert(message(err));
-      }
-    });
-
     document.getElementById('copy').addEventListener('click', async () => {
       url.select();
       try {
@@ -96,6 +105,7 @@
       try {
         render(await call('POST', '/login/complete', { redirect: value }));
         redirect.value = '';
+        url.value = '';
         document.getElementById('link').hidden = true;
       } catch (err) {
         api.alert(message(err));
@@ -141,17 +151,18 @@
   <fieldset class="homey-form-fieldset">
     <legend class="homey-form-legend" data-i18n="login.title"></legend>
     <p class="homey-subtitle" data-i18n="login.intro"></p>
+    <p class="homey-subtitle" data-i18n="login.requirements"></p>
     <ol class="login-steps">
       <li>
-        <button type="button" class="homey-button-secondary-small" id="open" data-i18n="login.step_open"></button>
         <div id="link" hidden>
-          <p class="homey-subtitle" data-i18n="login.step_open_hint"></p>
-          <p><a id="anchor" target="_blank" rel="noopener noreferrer" hidden data-i18n="login.step_open"></a></p>
+          <a class="login-open" id="open" target="_blank" rel="noopener noreferrer" data-i18n="login.step_open"></a>
+          <p data-i18n="login.step_open_hint"></p>
           <textarea class="homey-form-textarea login-url" id="url" rows="3" readonly></textarea>
           <button type="button" class="homey-button-transparent-small" id="copy" data-i18n="login.copy"></button>
         </div>
       </li>
-      <li data-i18n="login.step_console"></li>
+      <li data-i18n="login.step_devtools"></li>
+      <li data-i18n="login.step_signin"></li>
       <li data-i18n="login.step_copy"></li>
     </ol>
     <div class="homey-form-group">

@@ -63,15 +63,20 @@ use `homey app run` on a Homey you rely on: stopping a run uninstalls the app.
 ## Sign in
 
 The Bosch sign-in belongs to the Bosch app. It ends by handing over to that app, which a
-browser can't open, so the last step is copying an address by hand:
+browser can't open, so the last step is copying an address by hand. You need a computer with
+Chrome or Edge; phones and tablets have no developer tools.
 
-1. On a computer, open **Apps › Bosch HomeCom Easy › Configure** in the Homey web app, and
-   press **Open the Bosch sign-in**. Open the link in a new Chrome tab.
-2. On that tab, open the developer tools' **Console** (View › Developer › JavaScript
-   Console), then sign in.
-3. Chrome reports `Failed to launch 'com.bosch.tt.dashtt.pointt://app/login?code=…'` in
-   the Console. Copy that address from `com.bosch` to the end, paste it into the settings
-   page within a few minutes, and press **Sign in**.
+1. Open **Apps › Bosch HomeCom Easy › Configure** in the Homey web app, and press **Open the
+   Bosch sign-in**. Open the link in a new tab.
+2. Before signing in, open the developer tools on that tab: F12 or Ctrl+Shift+I on Windows and
+   Linux, ⌥⌘I on a Mac. On the **Network** tab, tick **Keep log**.
+3. Sign in with your SingleKey ID. At the end the page doesn't move on, or shows an error.
+   That is expected.
+4. On the **Network** tab, pick the **Doc** filter, or type "`code=`" or "`pointt:`" in the
+   filter box. Click the failed request and copy its Request URL. It starts with
+   `com.bosch.tt.dashtt.pointt://app/login?code=`.
+5. Paste it into the settings page within a few minutes, and press **Sign in**. The address
+   works only once.
 
 Then add the purifiers: **Bosch HomeCom Easy › Air purifier**. Adding a purifier also offers
 the sign-in when the app has none yet.
