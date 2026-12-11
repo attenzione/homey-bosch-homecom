@@ -1,0 +1,1 @@
+- docs: ask for help adding air conditioners, dehumidifiers and heat-pump water heaters
