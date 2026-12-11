@@ -57,6 +57,64 @@ describe('login', () => {
   });
 });
 
+describe('codeFromRedirect', () => {
+  const redirect = 'com.bosch.tt.dashtt.pointt://app/login?code=abc-123&state=st1&session_state=x';
+  const refuses = (input: string, message: RegExp, state?: string) => {
+    expect(() => codeFromRedirect(input, state)).toThrow(AuthError);
+    expect(() => codeFromRedirect(input, state)).toThrow(message);
+  };
+
+  it('takes the address', () => {
+    expect(codeFromRedirect(redirect, 'st1')).toBe('abc-123');
+  });
+
+  it("takes Chrome's whole Console line", () => {
+    const line = `Failed to launch '${redirect}' because the scheme does not have a registered handler.`;
+    expect(codeFromRedirect(line, 'st1')).toBe('abc-123');
+  });
+
+  it('takes the address in quotes or with text after it', () => {
+    expect(codeFromRedirect(`"${redirect}"`, 'st1')).toBe('abc-123');
+    expect(codeFromRedirect(`${redirect} (failed)`, 'st1')).toBe('abc-123');
+  });
+
+  it('takes the address URL-encoded, once or twice', () => {
+    expect(codeFromRedirect(encodeURIComponent(redirect), 'st1')).toBe('abc-123');
+    expect(codeFromRedirect(encodeURIComponent(encodeURIComponent(redirect)), 'st1')).toBe('abc-123');
+  });
+
+  it('takes &amp; for &', () => {
+    expect(codeFromRedirect(redirect.replaceAll('&', '&amp;'), 'st1')).toBe('abc-123');
+  });
+
+  it('refuses the sign-in page address', () => {
+    refuses('https://singlekey-id.com/auth/connect/authorize?client_id=x&code_challenge=y', /sign-in page/);
+    refuses(
+      `https://singlekey-id.com/auth/connect/authorize/callback?client_id=x&redirect_uri=${
+        encodeURIComponent('com.bosch.tt.dashtt.pointt://app/login')
+      }&response_type=code`,
+      /sign-in page/,
+    );
+  });
+
+  it('reports an error redirect', () => {
+    refuses(
+      'com.bosch.tt.dashtt.pointt://app/login?error=access_denied&error_description=User%20cancelled',
+      /access_denied User cancelled/,
+    );
+  });
+
+  it('refuses an address without its state or code', () => {
+    refuses('com.bosch.tt.dashtt.pointt://app/login?code=abc', /cut off/, 'st1');
+    refuses('com.bosch.tt.dashtt.pointt://app/login?state=st1', /No code/, 'st1');
+  });
+
+  it('refuses an empty paste and text that is no address', () => {
+    refuses('   ', /Paste/);
+    refuses('I could not find it', /doesn't look like/);
+  });
+});
+
 describe('tokens', () => {
   it('refreshes when less than a minute is left, and saves the rotated refresh token', async () => {
     let now = Date.now();

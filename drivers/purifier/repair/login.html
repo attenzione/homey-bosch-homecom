@@ -2,6 +2,7 @@
   [hidden] { display: none !important; }
   .login-steps { padding-left: 1.2em; }
   .login-steps li { margin-bottom: 12px; }
+  .login-open { display: inline-block; margin-bottom: 5px; font-weight: 600; text-decoration: underline; }
   .login-url { width: 100%; font-family: monospace; font-size: 12px; }
   .login-actions { margin-top: 24px; }
 </style>
@@ -24,20 +25,16 @@
     const finish = document.getElementById('finish');
     const message = (err) => (err && err.message) || String(err);
 
-    open.addEventListener('click', async () => {
-      try {
-        const signIn = await Homey.emit('login_begin');
+    // The sign-in link is made up front, so it is a real link: it opens in a
+    // new tab, and the browser's "Open link in new tab" works on it.
+    Homey.emit('login_begin').then(
+      (signIn) => {
+        open.href = signIn;
         url.value = signIn;
         link.hidden = false;
-        try {
-          Homey.popup(signIn);
-        } catch (err) {
-          // No popup here: the link above still works.
-        }
-      } catch (err) {
-        await Homey.alert(message(err));
-      }
-    });
+      },
+      (err) => Homey.alert(message(err)),
+    );
 
     copy.addEventListener('click', async () => {
       url.select();
@@ -101,17 +98,19 @@
 <form class="homey-form" onsubmit="return false">
   <h1 class="homey-title" data-i18n="login.title"></h1>
   <p class="homey-subtitle" data-i18n="login.intro"></p>
+  <p class="homey-subtitle" data-i18n="login.requirements"></p>
 
   <ol class="login-steps">
     <li>
-      <button type="button" class="homey-button-secondary-small" id="open" data-i18n="login.step_open"></button>
       <div id="link" hidden>
-        <p class="homey-subtitle" data-i18n="login.step_open_hint"></p>
+        <a class="login-open" id="open" target="_blank" rel="noopener noreferrer" data-i18n="login.step_open"></a>
+        <p data-i18n="login.step_open_hint"></p>
         <textarea class="homey-form-textarea login-url" id="url" rows="3" readonly></textarea>
         <button type="button" class="homey-button-transparent-small" id="copy" data-i18n="login.copy"></button>
       </div>
     </li>
-    <li data-i18n="login.step_console"></li>
+    <li data-i18n="login.step_devtools"></li>
+    <li data-i18n="login.step_signin"></li>
     <li data-i18n="login.step_copy"></li>
   </ol>
 

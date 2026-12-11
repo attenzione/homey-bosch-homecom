@@ -36,6 +36,11 @@ SingleKey ID, OAuth2 with PKCE (`lib/bacon/auth.ts`).
   failed navigation, and the user copies that URL; the app takes the `code` from it. The code is
   single-use and expires within minutes. A captcha on the login page rules out logging in for
   the user.
+- The sign-in steps have the user copy the URL from Chrome's Network tab, where it is a failed
+  request if Keep log was on during the login. The Console stays silent on the redirect: it
+  logs `Failed to launch '<url>'` only after the user presses **Continue** on the failed page,
+  so the steps don't use it. The app still accepts that whole Console line, as well as the bare
+  URL or either one URL-encoded (`codeFromRedirect` in `lib/bacon/auth.ts`).
 - Token: `POST https://singlekey-id.com/auth/connect/token`. The access token lasts 3600 s; its
   `sub` claim is the user id, used in every topic.
 - **The refresh token rotates on every use.** The new one is saved before anything uses it. A
