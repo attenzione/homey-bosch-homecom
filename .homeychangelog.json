@@ -1,4 +1,7 @@
 {
+  "0.2.0": {
+    "en": "Flow cards for the light ring, display, child lock and schedule, and for the on and off timers. Clearer sign-in steps: the sign-in link opens in a new tab, and the steps show where to find the address to paste."
+  },
   "0.1.0": {
     "en": "First version: Bosch air purifiers from your Bosch account. Power, mode, PM2.5, air quality, filter life, filter status and reset, light ring, display, child lock, schedule, and on and off timers."
   }

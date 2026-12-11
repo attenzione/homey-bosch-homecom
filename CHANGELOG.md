@@ -9,6 +9,11 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.2.0] - 2026-12-11
+
+- feat: make the Bosch sign-in steps easier to follow (#9)
+- feat: add Flow cards for the purifier's switches and timers (#8)
+
 ## [0.1.0] - 2026-12-11
 
 - feat: add the Bosch account's air purifiers as Homey devices (#7)
