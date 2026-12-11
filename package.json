@@ -21,6 +21,7 @@
     "typecheck": "tsc -p tsconfig.dev.json"
   },
   "devDependencies": {
+    "@attenzione/shipitto": "1.2.1",
     "@dprint/json": "^0.28.3",
     "@dprint/markdown": "^0.31.1",
     "@dprint/typescript": "^0.104.1",

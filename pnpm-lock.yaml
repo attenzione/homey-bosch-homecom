@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@attenzione/shipitto':
+        specifier: 1.2.1
+        version: 1.2.1
       '@dprint/json':
         specifier: ^0.28.3
         version: 0.28.3
@@ -241,6 +244,11 @@ packages:
     peerDependenciesMeta:
       zod:
         optional: true
+
+  '@attenzione/shipitto@1.2.1':
+    resolution: {integrity: sha512-y/CzW/168otKHVzZiOsJLv6UoJwWgnWkXe4S6b9bMsVTeFZVCcyng7mgM6x58KPWUyEe1zln2XQ1TdIrLW3L3Q==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@babel/runtime@7.29.17':
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
@@ -2267,6 +2275,10 @@ packages:
     resolution: {integrity: sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==}
     engines: {node: '>=0.10.0'}
 
+  strip-json-comments@5.1.0:
+    resolution: {integrity: sha512-ErcwpJBYr8EfX/Br7JauOIGXoRE92w0hVtuS9j92UFgbATxA+WRSIZksSUDzEeItfWB/0QCEprTZT55RSINUHQ==}
+    engines: {node: '>=22'}
+
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
@@ -2624,6 +2636,10 @@ snapshots:
   '@anthropic-ai/sdk@0.91.1':
     dependencies:
       json-schema-to-ts: 3.1.1
+
+  '@attenzione/shipitto@1.2.1':
+    dependencies:
+      strip-json-comments: 5.1.0
 
   '@babel/runtime@7.29.17': {}
 
@@ -4706,6 +4722,8 @@ snapshots:
       ansi-regex: 6.6.0
 
   strip-json-comments@2.0.1: {}
+
+  strip-json-comments@5.1.0: {}
 
   supports-color@7.2.0:
     dependencies:
