@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Display"
+  },
+  "uiComponent": "button",
+  "icon": "/assets/capabilities/homecom_display.svg",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "The purifier's display."
+  }
+}

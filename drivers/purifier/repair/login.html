@@ -1,0 +1,127 @@
+<style>
+  [hidden] { display: none !important; }
+  .login-steps { padding-left: 1.2em; }
+  .login-steps li { margin-bottom: 12px; }
+  .login-url { width: 100%; font-family: monospace; font-size: 12px; }
+  .login-actions { margin-top: 24px; }
+</style>
+
+<script type="application/javascript">
+  /**
+   * The Bosch sign-in, shared by pairing (pair/login.html) and repair
+   * (repair/login.html); the two files differ only in this constant, and
+   * test/views.test.ts checks that. After pairing's sign-in the next view lists
+   * the purifiers; after repair's, the dialog closes.
+   */
+  const MODE = 'repair';
+
+  function setupView(Homey) {
+    const open = document.getElementById('open');
+    const link = document.getElementById('link');
+    const url = document.getElementById('url');
+    const copy = document.getElementById('copy');
+    const redirect = document.getElementById('redirect');
+    const finish = document.getElementById('finish');
+    const message = (err) => (err && err.message) || String(err);
+
+    open.addEventListener('click', async () => {
+      try {
+        const signIn = await Homey.emit('login_begin');
+        url.value = signIn;
+        link.hidden = false;
+        try {
+          Homey.popup(signIn);
+        } catch (err) {
+          // No popup here: the link above still works.
+        }
+      } catch (err) {
+        await Homey.alert(message(err));
+      }
+    });
+
+    copy.addEventListener('click', async () => {
+      url.select();
+      try {
+        await navigator.clipboard.writeText(url.value);
+        copy.textContent = Homey.__('login.copied');
+      } catch (err) {
+        document.execCommand('copy');
+      }
+    });
+
+    finish.addEventListener('click', async () => {
+      const value = redirect.value.trim();
+      if (!value) return Homey.alert(Homey.__('login.paste_first'));
+      finish.disabled = true;
+      Homey.showLoadingOverlay();
+      try {
+        await Homey.emit('login_complete', value);
+        Homey.hideLoadingOverlay();
+        if (MODE === 'repair') Homey.done();
+        else await Homey.nextView();
+      } catch (err) {
+        Homey.hideLoadingOverlay();
+        finish.disabled = false;
+        await Homey.alert(message(err));
+      }
+    });
+  }
+
+  (function boot() {
+    // Pairing views run either inline against a global Homey or through
+    // onHomeyReady(Homey); accept both, run once, and report which fired.
+    let started = false;
+
+    function start(homey, via) {
+      if (started || !homey) return;
+      started = true;
+      try {
+        if (typeof homey.ready === 'function') homey.ready();
+      } catch (err) { /* ignored on purpose */ }
+      try {
+        setupView(homey);
+        homey.emit('view_log', 'login.html (' + MODE + ') wired via ' + via);
+      } catch (err) {
+        const text = (err && err.message) || String(err);
+        try { homey.emit('view_log', 'login.html FAILED via ' + via + ': ' + text); } catch (e) {}
+        try { homey.alert(text); } catch (e) {}
+      }
+    }
+
+    function whenDom(fn) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+      else fn();
+    }
+
+    window.onHomeyReady = (homey) => whenDom(() => start(homey, 'onHomeyReady'));
+    whenDom(() => start(typeof Homey === 'undefined' ? null : Homey, 'global'));
+  })();
+</script>
+
+<form class="homey-form" onsubmit="return false">
+  <h1 class="homey-title" data-i18n="login.title"></h1>
+  <p class="homey-subtitle" data-i18n="login.intro"></p>
+
+  <ol class="login-steps">
+    <li>
+      <button type="button" class="homey-button-secondary-small" id="open" data-i18n="login.step_open"></button>
+      <div id="link" hidden>
+        <p class="homey-subtitle" data-i18n="login.step_open_hint"></p>
+        <textarea class="homey-form-textarea login-url" id="url" rows="3" readonly></textarea>
+        <button type="button" class="homey-button-transparent-small" id="copy" data-i18n="login.copy"></button>
+      </div>
+    </li>
+    <li data-i18n="login.step_console"></li>
+    <li data-i18n="login.step_copy"></li>
+  </ol>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="redirect" data-i18n="login.redirect_label"></label>
+    <textarea class="homey-form-textarea" id="redirect" rows="3" spellcheck="false"
+              data-i18n-placeholder="login.redirect_placeholder"></textarea>
+  </div>
+
+  <div class="login-actions">
+    <button type="button" class="homey-button-primary-full" id="finish" data-i18n="login.finish"></button>
+  </div>
+</form>

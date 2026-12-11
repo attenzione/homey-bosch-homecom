@@ -1,0 +1,172 @@
+import Homey from 'homey';
+
+import type BoschApp from '#app';
+import type { CloudSource } from '#lib/bacon/source.js';
+import type { PartialState, SourceDevice } from '#lib/bacon/types.js';
+import {
+  capabilitiesFor,
+  capabilityValues,
+  DEFAULT_MODES,
+  modeValues,
+  propertyWrite,
+  PURIFIER_CAPABILITIES,
+} from '#lib/homey/purifier-map.js';
+
+/**
+ * One Bosch air purifier. It only translates: the cloud source's property
+ * changes become capability values (lib/homey/purifier-map.ts), and a
+ * capability change becomes a property write, which resolves once the
+ * purifier confirms it or fails with the reason.
+ */
+export default class PurifierDevice extends Homey.Device {
+  #source!: CloudSource;
+  #serial = '';
+  readonly #listening = new Set<string>();
+  readonly #unsubscribes: (() => void)[] = [];
+
+  override async onInit(): Promise<void> {
+    const app = this.homey.app as BoschApp;
+    this.#source = app.source;
+    this.#serial = String((this.getData() as { id?: unknown }).id);
+
+    this.#listen();
+    this.#subscribe();
+
+    // A failure here is logged rather than thrown: Homey would show a thrown
+    // error as the device's unavailable message, in place of the real state.
+    const described = this.#source.devices().find((d) => d.serial === this.#serial);
+    if (described) await this.#describe(described).catch(this.#fail);
+    await this.#apply(this.#source.state(this.#serial)).catch(this.#fail);
+    await this.#updateAvailability();
+  }
+
+  override async onUninit(): Promise<void> {
+    this.#unsubscribeAll();
+  }
+
+  override async onDeleted(): Promise<void> {
+    this.#unsubscribeAll();
+  }
+
+  #subscribe(): void {
+    const source = this.#source;
+    const mine = (serial: string) => serial === this.#serial;
+    const onDevice = (device: SourceDevice) => {
+      if (mine(device.serial)) void this.#describe(device).then(() => this.#updateAvailability()).catch(this.#fail);
+    };
+    const onState = (serial: string, state: PartialState) => {
+      if (mine(serial)) void this.#apply(state).catch(this.#fail);
+    };
+    const onAvailability = (serial: string) => {
+      if (mine(serial)) void this.#updateAvailability().catch(this.#fail);
+    };
+    const onRemoved = (serial: string) => {
+      if (mine(serial)) void this.#updateAvailability().catch(this.#fail);
+    };
+    const onStatus = () => void this.#updateAvailability().catch(this.#fail);
+    source.on('device', onDevice);
+    source.on('state', onState);
+    source.on('availability', onAvailability);
+    source.on('removed', onRemoved);
+    source.on('status', onStatus);
+    this.#unsubscribes.push(
+      () => source.off('device', onDevice),
+      () => source.off('state', onState),
+      () => source.off('availability', onAvailability),
+      () => source.off('removed', onRemoved),
+      () => source.off('status', onStatus),
+    );
+  }
+
+  #unsubscribeAll(): void {
+    for (const unsubscribe of this.#unsubscribes.splice(0)) unsubscribe();
+  }
+
+  readonly #fail = (err: unknown) => this.error(err);
+
+  /** A listener for every capability the device has; added capabilities get theirs in #describe. */
+  #listen(): void {
+    for (const capability of PURIFIER_CAPABILITIES) {
+      if (!this.hasCapability(capability) || this.#listening.has(capability)) continue;
+      if (!propertyWrite(capability, true)) continue;
+      this.#listening.add(capability);
+      this.registerCapabilityListener(capability, async (value: unknown) => {
+        const write = propertyWrite(capability, value);
+        if (write) await this.#source.set(this.#serial, write.property, write.value);
+      });
+    }
+  }
+
+  /** Brings the capabilities in line with what the cloud says this purifier has. */
+  async #describe(device: SourceDevice): Promise<void> {
+    const wanted = capabilitiesFor(device.properties);
+    for (const capability of PURIFIER_CAPABILITIES) {
+      if (wanted.includes(capability) && !this.hasCapability(capability)) {
+        this.log(`Adding ${capability}`);
+        await this.addCapability(capability);
+      } else if (!wanted.includes(capability) && this.hasCapability(capability)) {
+        this.log(`Removing ${capability}`);
+        await this.removeCapability(capability);
+        this.#listening.delete(capability);
+      }
+    }
+    this.#listen();
+    await this.#setModes(device.fanModes);
+    // A capability added here gets its value now, not at the property's next change.
+    await this.#apply(this.#source.state(this.#serial));
+    if (device.firmware) await this.setSettings({ firmware: device.firmware }).catch(this.#fail);
+    await this.setSettings({ model: device.model }).catch(this.#fail);
+  }
+
+  /** A model whose speeds aren't low/medium/high gets its own mode list. */
+  async #setModes(fanModes: readonly string[]): Promise<void> {
+    if (!this.hasCapability('fan_mode')) return;
+    const modes = modeValues(fanModes);
+    if (JSON.stringify(this.#modeIds()) === JSON.stringify(modes)) return;
+    await this.setCapabilityOptions('fan_mode', {
+      values: modes.map((id) => ({ id, title: { en: this.#modeTitle(id) } })),
+    });
+  }
+
+  #modeTitle(id: string): string {
+    const known = this.homey.__(`mode.${id}`);
+    return known && known !== `mode.${id}` ? known : this.homey.__('mode.speed', { speed: id });
+  }
+
+  /**
+   * The modes `fan_mode` lists now: the device's own list from #setModes,
+   * else the driver's. Homey throws "Invalid Capability" when a capability has
+   * no options set on the device, which is the usual case here.
+   */
+  #modeIds(): readonly string[] {
+    try {
+      const options = this.getCapabilityOptions('fan_mode') as { values?: { id: string }[] } | undefined;
+      return options?.values?.map((v) => v.id) ?? DEFAULT_MODES;
+    } catch {
+      return DEFAULT_MODES;
+    }
+  }
+
+  async #apply(state: PartialState): Promise<void> {
+    for (const [capability, value] of capabilityValues(state)) {
+      if (!this.hasCapability(capability)) continue;
+      await this.setCapabilityValue(capability, value).catch(this.#fail);
+    }
+  }
+
+  async #updateAvailability(): Promise<void> {
+    const source = this.#source;
+    const app = this.homey.app as BoschApp;
+    if (!app.auth.loggedIn) {
+      await this.setUnavailable(this.homey.__('device.sign_in'));
+    } else if (source.available(this.#serial)) {
+      await this.setAvailable();
+    } else if (source.status.state !== 'running') {
+      await this.setUnavailable(source.status.message ?? this.homey.__('device.connecting'));
+    } else if (!source.devices().some((d) => d.serial === this.#serial)) {
+      await this.setUnavailable(this.homey.__('device.waiting'));
+    } else {
+      await this.setUnavailable(this.homey.__('device.offline'));
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "name": {
+    "en": "Air purifier"
+  },
+  "class": "airpurifier",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "capabilities": [
+    "onoff",
+    "fan_mode",
+    "measure_pm25",
+    "level_aqi",
+    "measure_hepa_filter",
+    "level_hepa_filter",
+    "button.reset_filter",
+    "homecom_light_ring",
+    "homecom_display",
+    "homecom_child_lock",
+    "homecom_schedule",
+    "homecom_off_timer",
+    "homecom_on_timer"
+  ],
+  "capabilitiesOptions": {
+    "fan_mode": {
+      "title": {
+        "en": "Mode"
+      },
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Automatic"
+          }
+        },
+        {
+          "id": "sleep",
+          "title": {
+            "en": "Sleep"
+          }
+        },
+        {
+          "id": "low",
+          "title": {
+            "en": "Low"
+          }
+        },
+        {
+          "id": "medium",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "id": "high",
+          "title": {
+            "en": "High"
+          }
+        }
+      ]
+    },
+    "level_aqi": {
+      "title": {
+        "en": "Air quality"
+      }
+    },
+    "measure_hepa_filter": {
+      "title": {
+        "en": "Filter life"
+      }
+    },
+    "level_hepa_filter": {
+      "title": {
+        "en": "Filter status"
+      }
+    },
+    "button.reset_filter": {
+      "title": {
+        "en": "Reset the filter"
+      },
+      "desc": {
+        "en": "Tell the purifier its filter was replaced. Only after fitting a new filter: it restarts the filter count."
+      },
+      "maintenanceAction": true
+    }
+  },
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login"
+    }
+  ]
+}
