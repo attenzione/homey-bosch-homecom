@@ -1,0 +1,69 @@
+/**
+ * What the cloud source offers the app. It speaks the property names of
+ * docs/cloud.md (Properties) and decodes the cloud's wire format; the Homey
+ * devices map those properties to capabilities.
+ */
+
+import type { EventEmitter } from 'node:events';
+
+import type { Family } from './families.js';
+
+/** A property value. */
+export type Value = string | number | boolean;
+
+/** Property name → value; a partial state carries only what changed. */
+export type PartialState = Record<string, Value>;
+
+/** A device as the cloud describes it. */
+export interface SourceDevice {
+  /** The device's serial, the key it is addressed by. */
+  serial: string;
+  family: Family;
+  /** Where it comes from, for logs ("Bosch cloud"). */
+  ref: string;
+  /** The model name, such as "Air 4000i". */
+  model: string;
+  firmware?: string;
+  /** The properties the cloud provides for this device. */
+  properties: readonly string[];
+  /** The `fan_mode` values, in docs/cloud.md's order. */
+  fanModes: readonly string[];
+}
+
+export type SourceState = 'stopped' | 'starting' | 'running' | 'error';
+
+export interface SourceStatus {
+  state: SourceState;
+  /** The latest problem, for the settings page. */
+  message?: string;
+}
+
+export interface SourceEvents {
+  /** A device was found, or its description changed. */
+  device: [device: SourceDevice];
+  removed: [serial: string];
+  /** Values that changed. */
+  state: [serial: string, state: PartialState];
+  availability: [serial: string, available: boolean];
+  status: [];
+}
+
+/** A write that was refused or failed; the message says why (docs/cloud.md, Writes). */
+export class WriteError extends Error {
+  override name = 'WriteError';
+}
+
+export interface DeviceSource extends EventEmitter<SourceEvents> {
+  readonly kind: 'cloud';
+  readonly status: SourceStatus;
+  start(): void;
+  stop(): Promise<void>;
+  devices(): SourceDevice[];
+  /** The latest known values of a device; empty when unknown. */
+  state(serial: string): PartialState;
+  available(serial: string): boolean;
+  /** Writes one property and resolves once the device confirms it; rejects with a WriteError. */
+  set(serial: string, property: string, value: Value): Promise<void>;
+  /** Reads the device's state again; changes arrive as `state` events. */
+  refresh(serial: string): Promise<void>;
+}

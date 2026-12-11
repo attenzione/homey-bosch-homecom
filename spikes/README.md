@@ -12,7 +12,8 @@ scripts are throwaway: they aren't part of the app, the build, the lint or the H
 
 The app uses only the cloud (S2). Matter was tested and dropped, because the cloud covers
 everything Matter does and adds the light ring, display, child lock, timers and schedule.
-S2 is the evidence behind the app's cloud client.
+[docs/cloud.md](../docs/cloud.md) is the protocol as the app implements it; S2 is the
+evidence behind it.
 
 ## Running them
 
@@ -25,7 +26,7 @@ Data the spikes write stays local, and git ignores it:
 
 - **S2** needs Node.js 24 or later. Run each script with `node`, for example
   `node spikes/s2/login.ts start`. Each script's header shows its usage. They use `mqtt`, which
-  the app takes on as a dependency with its cloud client.
+  is already one of the app's dependencies.
 - **S3** runs with plain `node` and has no dependencies, but needs a matterjs-server running.
   See its note's Rerun section.
 - **S1**'s Python tools need python-matter-server in a venv at `spikes/s1/venv/`. See its
