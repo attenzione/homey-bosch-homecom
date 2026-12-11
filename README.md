@@ -85,6 +85,23 @@ The app keeps the login fresh by itself. If Bosch ends it (a changed password, o
 offline), the purifiers show "Sign in to Bosch again": use the device's **Repair** or the
 settings page. A purifier's **Repair** opens the same sign-in.
 
+## Help wanted: other Bosch devices
+
+The Bosch cloud this app uses also serves air conditioners, dehumidifiers and heat-pump water
+heaters. Adding them needs someone who owns one, because the app is built on what a device
+actually reports, and I only have a purifier.
+
+If you have one of these on your HomeCom Easy account and would like to help,
+[open an issue](https://github.com/attenzione/homey-bosch-homecom/issues). Helping means:
+
+- recording what the device sends: the scripts in `spikes/s2/` sign in, list your devices and
+  log their messages (`login.ts`, `devices.ts`, `watch.ts`; see [spikes/README.md](spikes/README.md));
+- sharing those logs, with the serial numbers and the account id in the topics removed;
+- trying test builds on your Homey.
+
+Boilers, heat pumps, thermostats and older Wi-Fi air conditioners use a different Bosch
+backend, which this app doesn't speak.
+
 ## Develop
 
 ```sh

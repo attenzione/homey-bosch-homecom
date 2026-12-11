@@ -3,3 +3,5 @@ Brings Bosch air purifiers from the HomeCom Easy app to Homey: power, mode (auto
 Sign in once with the Bosch account you use in HomeCom Easy, then add the purifiers from the list. The purifiers are reached through the Bosch cloud, so they need their internet connection.
 
 This is a community app. It is not made or supported by Bosch.
+
+Have a Bosch air conditioner, dehumidifier or heat-pump water heater? Help add it: open an issue on the app's GitHub page.
