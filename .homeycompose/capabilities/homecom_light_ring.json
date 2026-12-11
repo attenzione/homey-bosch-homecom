@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Light ring"
+  },
+  "uiComponent": "button",
+  "icon": "/assets/capabilities/homecom_light_ring.svg",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "The ring that shows the air quality in colour. The purifier keeps it off in sleep mode."
+  }
+}

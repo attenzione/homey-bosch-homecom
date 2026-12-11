@@ -1,0 +1,18 @@
+[
+  {
+    "id": "model",
+    "type": "label",
+    "label": {
+      "en": "Model"
+    },
+    "value": ""
+  },
+  {
+    "id": "firmware",
+    "type": "label",
+    "label": {
+      "en": "Firmware"
+    },
+    "value": ""
+  }
+]

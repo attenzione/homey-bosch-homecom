@@ -144,7 +144,8 @@ Air 4000i reports no temperature, humidity or TVOC.
 
 ### Properties
 
-`lib/bacon/purifier.ts` turns the shadows into these properties:
+`lib/bacon/purifier.ts` turns the shadows into these properties, which the Homey device maps to
+capabilities (`lib/homey/purifier-map.ts`):
 
 | Property                | From                                 | Values                                                                                        |
 | ----------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------- |

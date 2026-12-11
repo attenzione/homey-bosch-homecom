@@ -1,9 +1,38 @@
 # Bosch HomeCom Easy for Homey
 
-A Homey app for Bosch devices from the HomeCom Easy app, through the Bosch cloud.
+A Homey app for Bosch devices from the HomeCom Easy app, through the Bosch cloud. It
+supports air purifiers (Air 2000i, 4000i, 6000i and their `i`/`v2` variants) and has
+been tested on an Air 4000i.
+
+```text
+Bosch purifier ──▶ Bosch cloud (MQTT over WebSocket) ◀── this app on Homey
+                                                          │
+                                                          ▼
+                                       Homey devices, Flow cards
+```
 
 This is a community app. It is not made or supported by Bosch, and it uses the same
 undocumented cloud interface as the HomeCom Easy app. Bosch can change that at any time.
+
+## What it does
+
+- Each purifier in the Bosch account becomes a Homey air purifier with:
+  - power and mode: automatic, sleep, low, medium, high
+  - PM2.5, air quality, filter life and filter status (warning below 30 %, critical below 10 %)
+  - filter reset, as a maintenance action
+  - light ring, display, child lock and the weekly schedule's on/off
+  - on and off timers, up to 12 hours, in steps of an hour
+- A model only gets the controls the cloud says it has.
+- Changes made on the purifier or in the Bosch app show up within seconds: the cloud
+  pushes them, nothing is polled.
+- Power, mode, PM2.5, air quality and filter life have Homey's own Flow cards.
+
+The light ring can't be switched while the purifier sleeps, and timers can't be set while
+the schedule is on. Homey shows the purifier's reason when it refuses.
+
+Air conditioners and dehumidifiers in the same Bosch account are left alone for now; the
+log names them. [docs/cloud.md](docs/cloud.md) describes the cloud interface and what has
+and hasn't been verified.
 
 ## Requirements
 
@@ -26,7 +55,7 @@ pnpm exec homey select       # pick the Homey to install on
 pnpm exec homey app install
 ```
 
-To update, pull and run `pnpm exec homey app install` again; the sign-in stays. Don't
+To update, pull and run `pnpm exec homey app install` again; devices and Flows stay. Don't
 use `homey app run` on a Homey you rely on: stopping a run uninstalls the app.
 
 ## Sign in
@@ -42,8 +71,12 @@ browser can't open, so the last step is copying an address by hand:
    the Console. Copy that address from `com.bosch` to the end, paste it into the settings
    page within a few minutes, and press **Sign in**.
 
+Then add the purifiers: **Bosch HomeCom Easy › Air purifier**. Adding a purifier also offers
+the sign-in when the app has none yet.
+
 The app keeps the login fresh by itself. If Bosch ends it (a changed password, or a long time
-offline), sign in again on the settings page.
+offline), the purifiers show "Sign in to Bosch again": use the device's **Repair** or the
+settings page. A purifier's **Repair** opens the same sign-in.
 
 ## Develop
 
@@ -52,7 +85,7 @@ pnpm install
 pnpm test          # unit tests, and the cloud client against a fake Bosch cloud
 pnpm lint && pnpm typecheck
 pnpm format        # dprint fmt: formats TypeScript, JSON, Markdown and YAML in place
-pnpm format:check  # dprint check: reports unformatted files and changes nothing
+pnpm format:check  # dprint check: reports unformatted files and changes nothing (CI runs it)
 pnpm build         # tsc into .homeybuild/
 pnpm validate      # homey app validate --level publish
 ```
@@ -62,8 +95,12 @@ pnpm validate      # homey app validate --level publish
 - `spikes/` holds the live tests the design rests on (see its README).
 - `lib/bacon/` is the Bosch cloud client. It has no Homey imports, so it could be reused
   outside Homey.
-- `lib/homey/` holds the glue: the token store on Homey settings.
-- `app.ts` owns the one login and cloud connection, and `settings/` the sign-in page.
+- `lib/homey/` holds the glue: the token store on Homey settings, and the property-to-capability mapping.
+- `app.ts` owns the one login and cloud connection, `drivers/purifier/` the devices, and
+  `settings/` the sign-in page.
+
+A new device family needs a model module beside `lib/bacon/purifier.ts`, its entry in
+`lib/bacon/families.ts`, and a driver.
 
 ## License
 

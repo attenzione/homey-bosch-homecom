@@ -4,6 +4,7 @@ import { CloudApi } from '#lib/bacon/api.js';
 import { CloudAuth } from '#lib/bacon/auth.js';
 import { mqttConnector } from '#lib/bacon/broker.js';
 import { CloudSource } from '#lib/bacon/source.js';
+import type { SourceDevice } from '#lib/bacon/types.js';
 import { homeyLogger } from '#lib/homey/logger.js';
 import { settingsClientIds, SettingsTokenStore } from '#lib/homey/token-store.js';
 
@@ -16,6 +17,11 @@ export interface AppStatus {
   message?: string;
   devices: { serial: string; model: string; available: boolean }[];
 }
+
+/** How long pairing waits for the account's devices after connecting. */
+const DEVICE_WAIT_MS = 20_000;
+/** Once connected, how long pairing waits for more devices after the first. */
+const SETTLE_MS = 3_000;
 
 /**
  * One Bosch account per Homey: the app owns its login and the one connection
@@ -75,5 +81,34 @@ export default class BoschApp extends Homey.App {
 
   logout(): void {
     this.auth.logout();
+  }
+
+  /**
+   * The account's devices, once the cloud has described them: waits until
+   * connected, then until a device is known and no more arrive for a moment.
+   */
+  async waitForDevices(): Promise<SourceDevice[]> {
+    if (!this.auth.loggedIn) throw new Error(this.homey.__('pair.not_signed_in'));
+    const source = this.source;
+    if (source.status.state === 'running' && source.devices().length > 0) return source.devices();
+    return new Promise((resolve) => {
+      let settle: NodeJS.Timeout | undefined;
+      const finish = () => {
+        this.homey.clearTimeout(deadline);
+        this.homey.clearTimeout(settle);
+        source.off('device', onChange);
+        source.off('status', onChange);
+        resolve(source.devices());
+      };
+      const onChange = () => {
+        if (source.status.state !== 'running' || source.devices().length === 0) return;
+        this.homey.clearTimeout(settle);
+        settle = this.homey.setTimeout(finish, SETTLE_MS);
+      };
+      const deadline = this.homey.setTimeout(finish, DEVICE_WAIT_MS);
+      source.on('device', onChange);
+      source.on('status', onChange);
+      onChange();
+    });
   }
 }

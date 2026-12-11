@@ -15,6 +15,23 @@
     "copy": "Copy link",
     "copied": "Copied"
   },
+  "pair": {
+    "not_signed_in": "Sign in to Bosch first: Apps › Bosch HomeCom Easy › Configure."
+  },
+  "device": {
+    "sign_in": "Sign in to Bosch again: open this device's Repair, or the app's settings.",
+    "connecting": "Connecting to the Bosch cloud",
+    "waiting": "Waiting for this purifier in the Bosch cloud",
+    "offline": "The purifier is offline in the Bosch cloud"
+  },
+  "mode": {
+    "sleep": "Sleep",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "auto": "Automatic",
+    "speed": "Speed __speed__"
+  },
   "settings": {
     "account": "Bosch account",
     "status": "Status",

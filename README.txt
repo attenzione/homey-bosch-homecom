@@ -1,0 +1,5 @@
+Brings Bosch air purifiers from the HomeCom Easy app to Homey: power, mode (automatic, sleep, low, medium, high), PM2.5, air quality, filter life, filter status and filter reset, light ring, display, child lock, schedule, and the on and off timers. Changes made on the purifier or in the Bosch app show up in Homey within seconds.
+
+Sign in once with the Bosch account you use in HomeCom Easy, then add the purifiers from the list. The purifiers are reached through the Bosch cloud, so they need their internet connection.
+
+This is a community app. It is not made or supported by Bosch.

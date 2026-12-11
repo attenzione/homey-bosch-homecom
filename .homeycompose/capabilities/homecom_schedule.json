@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Schedule"
+  },
+  "uiComponent": "button",
+  "icon": "/assets/capabilities/homecom_schedule.svg",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "The weekly schedule set in the Bosch app. Timers can't be set while it is on."
+  }
+}

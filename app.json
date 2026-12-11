@@ -60,5 +60,253 @@
   "support": "https://github.com/attenzione/homey-bosch-homecom/issues",
   "bugs": {
     "url": "https://github.com/attenzione/homey-bosch-homecom/issues"
+  },
+  "contributing": {
+    "donate": {
+      "githubSponsors": {
+        "username": "attenzione"
+      },
+      "paypal": {
+        "username": "axeriano"
+      }
+    }
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Air purifier"
+      },
+      "class": "airpurifier",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "capabilities": [
+        "onoff",
+        "fan_mode",
+        "measure_pm25",
+        "level_aqi",
+        "measure_hepa_filter",
+        "level_hepa_filter",
+        "button.reset_filter",
+        "homecom_light_ring",
+        "homecom_display",
+        "homecom_child_lock",
+        "homecom_schedule",
+        "homecom_off_timer",
+        "homecom_on_timer"
+      ],
+      "capabilitiesOptions": {
+        "fan_mode": {
+          "title": {
+            "en": "Mode"
+          },
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic"
+              }
+            },
+            {
+              "id": "sleep",
+              "title": {
+                "en": "Sleep"
+              }
+            },
+            {
+              "id": "low",
+              "title": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "medium",
+              "title": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "high",
+              "title": {
+                "en": "High"
+              }
+            }
+          ]
+        },
+        "level_aqi": {
+          "title": {
+            "en": "Air quality"
+          }
+        },
+        "measure_hepa_filter": {
+          "title": {
+            "en": "Filter life"
+          }
+        },
+        "level_hepa_filter": {
+          "title": {
+            "en": "Filter status"
+          }
+        },
+        "button.reset_filter": {
+          "title": {
+            "en": "Reset the filter"
+          },
+          "desc": {
+            "en": "Tell the purifier its filter was replaced. Only after fitting a new filter: it restarts the filter count."
+          },
+          "maintenanceAction": true
+        }
+      },
+      "images": {
+        "small": "/drivers/purifier/assets/images/small.png",
+        "large": "/drivers/purifier/assets/images/large.png",
+        "xlarge": "/drivers/purifier/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login"
+        }
+      ],
+      "id": "purifier",
+      "settings": [
+        {
+          "id": "model",
+          "type": "label",
+          "label": {
+            "en": "Model"
+          },
+          "value": ""
+        },
+        {
+          "id": "firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware"
+          },
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "homecom_child_lock": {
+      "type": "boolean",
+      "title": {
+        "en": "Child lock"
+      },
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/homecom_child_lock.svg",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "Locks the buttons on the purifier."
+      }
+    },
+    "homecom_display": {
+      "type": "boolean",
+      "title": {
+        "en": "Display"
+      },
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/homecom_display.svg",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "The purifier's display."
+      }
+    },
+    "homecom_light_ring": {
+      "type": "boolean",
+      "title": {
+        "en": "Light ring"
+      },
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/homecom_light_ring.svg",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "The ring that shows the air quality in colour. The purifier keeps it off in sleep mode."
+      }
+    },
+    "homecom_off_timer": {
+      "type": "number",
+      "title": {
+        "en": "Off timer"
+      },
+      "uiComponent": "slider",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "units": {
+        "en": "min"
+      },
+      "min": 0,
+      "max": 720,
+      "step": 60,
+      "decimals": 0,
+      "desc": {
+        "en": "Turns the purifier off after this many minutes; 0 for no timer. Counts down while it runs."
+      }
+    },
+    "homecom_on_timer": {
+      "type": "number",
+      "title": {
+        "en": "On timer"
+      },
+      "uiComponent": "slider",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "units": {
+        "en": "min"
+      },
+      "min": 0,
+      "max": 720,
+      "step": 60,
+      "decimals": 0,
+      "desc": {
+        "en": "Turns the purifier on after this many minutes; 0 for no timer."
+      }
+    },
+    "homecom_schedule": {
+      "type": "boolean",
+      "title": {
+        "en": "Schedule"
+      },
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/homecom_schedule.svg",
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "desc": {
+        "en": "The weekly schedule set in the Bosch app. Timers can't be set while it is on."
+      }
+    }
   }
 }

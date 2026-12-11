@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Child lock"
+  },
+  "uiComponent": "button",
+  "icon": "/assets/capabilities/homecom_child_lock.svg",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "desc": {
+    "en": "Locks the buttons on the purifier."
+  }
+}

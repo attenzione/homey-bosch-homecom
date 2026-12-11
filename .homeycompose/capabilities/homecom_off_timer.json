@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Off timer"
+  },
+  "uiComponent": "slider",
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "units": {
+    "en": "min"
+  },
+  "min": 0,
+  "max": 720,
+  "step": 60,
+  "decimals": 0,
+  "desc": {
+    "en": "Turns the purifier off after this many minutes; 0 for no timer. Counts down while it runs."
+  }
+}
