@@ -28,6 +28,24 @@
     ]
   },
   "permissions": [],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "beginLogin": {
+      "method": "POST",
+      "path": "/login"
+    },
+    "completeLogin": {
+      "method": "POST",
+      "path": "/login/complete"
+    },
+    "logout": {
+      "method": "POST",
+      "path": "/logout"
+    }
+  },
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png",
