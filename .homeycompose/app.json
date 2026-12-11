@@ -59,5 +59,12 @@
   "support": "https://github.com/attenzione/homey-bosch-homecom/issues",
   "bugs": {
     "url": "https://github.com/attenzione/homey-bosch-homecom/issues"
+  },
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "axeriano"
+      }
+    }
   }
 }
