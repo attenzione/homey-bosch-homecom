@@ -1,0 +1,5 @@
+- docs: record the live tests the app's design rests on
+  - S1: what the purifier offers over Matter, and what it lacks there
+  - S2: how a client signs in to the Bosch cloud, connects and controls the purifier
+  - S3: matterjs-server as a drop-in replacement for python-matter-server
+  - the cloud covers everything Matter does and more, so the app uses only the cloud
