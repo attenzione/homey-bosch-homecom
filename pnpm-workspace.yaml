@@ -1,0 +1,16 @@
+# Flat node_modules so the Homey CLI can bundle deps when packaging the app
+# (`homey app install` lists them with `npm ls`, which can't read pnpm's layout).
+nodeLinker: hoisted
+
+# pnpm refuses to run a dependency's install scripts until the repo says so.
+# None of these needs to build here. cpu-features, protobufjs, sharp and ssh2
+# come with the Homey CLI: the binaries are prebuilt and protobufjs's
+# postinstall only patches itself for ancient Node. dprint's postinstall only
+# links the binary from its @dprint/<platform> package, and its launcher does
+# the same on first run.
+allowBuilds:
+  cpu-features: false
+  dprint: false
+  protobufjs: false
+  sharp: false
+  ssh2: false

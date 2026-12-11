@@ -1,0 +1,14 @@
+# Everything the app does not need at runtime. Dot-files and dot-directories are
+# skipped by the CLI already. Same syntax as .gitignore.
+test/
+docs/
+spikes/
+CHANGELOG.md
+CLAUDE.md
+README.md
+dprint.jsonc
+eslint.config.js
+vitest.config.ts
+tsconfig.dev.json
+pnpm-lock.yaml
+pnpm-workspace.yaml

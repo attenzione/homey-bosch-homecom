@@ -1,0 +1,8 @@
+homey-bosch-homecom: a Homey app for Bosch HomeCom Easy devices, licensed under
+GPL-3.0-or-later (see LICENSE).
+
+The app's store images (assets/images/) show the icon of Bosch's HomeCom Easy app, and the
+app icon (assets/icon.svg) is drawn after its house symbol, with the Bosch wordmark
+from Wikimedia Commons (File:Bosch-logo.svg, public domain as a text logo). Bosch, the Bosch logo and
+HomeCom Easy are trademarks of Robert Bosch GmbH. This app is a community app: it is not
+made, endorsed or supported by Bosch.
