@@ -9,13 +9,19 @@ undocumented cloud interface as the HomeCom Easy app. Bosch can change that at a
 
 ```sh
 pnpm install
-pnpm test          # unit tests
+pnpm test          # unit tests, and the cloud client against a fake Bosch cloud
 pnpm lint && pnpm typecheck
 pnpm format        # dprint fmt: formats TypeScript, JSON, Markdown and YAML in place
 pnpm format:check  # dprint check: reports unformatted files and changes nothing
 pnpm build         # tsc into .homeybuild/
 pnpm validate      # homey app validate --level publish
 ```
+
+- `docs/cloud.md` is the Bosch cloud protocol as the app uses it, and `docs/research.md` what
+  the HomeCom Easy app shows beyond it.
+- `spikes/` holds the live tests the design rests on (see its README).
+- `lib/bacon/` is the Bosch cloud client. It has no Homey imports, so it could be reused
+  outside Homey.
 
 ## License
 

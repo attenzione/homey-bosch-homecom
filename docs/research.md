@@ -1,8 +1,10 @@
 # What the HomeCom Easy app shows
 
 What the HomeCom Easy Android app (version 4.0.0) reveals about the Bosch cloud beyond what
-the live test in [spikes/s2-cloud.md](../spikes/s2-cloud.md) covered. Nothing on this page
-was tested live unless it says so; treat it as a map for the next device family, not as fact.
+the app here uses. [cloud.md](cloud.md) is the protocol as implemented, and
+[spikes/s2-cloud.md](../spikes/s2-cloud.md) is the live evidence for it. Nothing on this
+page was tested live unless it says so; treat it as a map for the next device family, not as
+fact.
 
 ## Hosts
 
