@@ -3,7 +3,7 @@
   "title": {
     "en": "On timer"
   },
-  "uiComponent": "slider",
+  "uiComponent": null,
   "getable": true,
   "setable": true,
   "insights": false,

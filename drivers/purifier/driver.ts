@@ -1,7 +1,17 @@
 import Homey from 'homey';
 
 import type BoschApp from '#app';
-import { capabilitiesFor } from '#lib/homey/purifier-map.js';
+import { capabilitiesFor, SWITCH_CARDS } from '#lib/homey/purifier-map.js';
+
+import type PurifierDevice from './device.js';
+
+interface DeviceArgs {
+  device: PurifierDevice;
+}
+
+interface TimerArgs extends DeviceArgs {
+  hours: number;
+}
 
 interface PairDevice {
   name: string;
@@ -17,6 +27,31 @@ interface PairDevice {
 export default class PurifierDriver extends Homey.Driver {
   get #app(): BoschApp {
     return this.homey.app as BoschApp;
+  }
+
+  override async onInit(): Promise<void> {
+    // The switches' conditions and actions; the device fires their triggers.
+    for (const name of SWITCH_CARDS) {
+      const capability = `homecom_${name}`;
+      this.homey.flow.getConditionCard(`${name}_is_on`)
+        .registerRunListener(async (args: DeviceArgs) => args.device.getCapabilityValue(capability) === true);
+      for (const on of [true, false]) {
+        this.homey.flow.getActionCard(`turn_${name}_${on ? 'on' : 'off'}`)
+          .registerRunListener(async (args: DeviceArgs) => {
+            await args.device.triggerCapabilityListener(capability, on);
+          });
+      }
+    }
+
+    // The mode is Homey's own `fan_mode`, with Homey's own cards. The timers
+    // have no control on the device screen, only these cards: the card takes
+    // hours, the capability counts minutes.
+    for (const timer of ['off_timer', 'on_timer']) {
+      this.homey.flow.getActionCard(`set_${timer}`)
+        .registerRunListener(async (args: TimerArgs) => {
+          await args.device.triggerCapabilityListener(`homecom_${timer}`, Math.round(args.hours) * 60);
+        });
+    }
   }
 
   override async onPair(session: Homey.Driver.PairSession): Promise<void> {

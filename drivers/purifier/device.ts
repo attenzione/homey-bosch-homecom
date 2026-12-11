@@ -10,6 +10,7 @@ import {
   modeValues,
   propertyWrite,
   PURIFIER_CAPABILITIES,
+  SWITCH_CARDS,
 } from '#lib/homey/purifier-map.js';
 
 /**
@@ -22,6 +23,8 @@ export default class PurifierDevice extends Homey.Device {
   #source!: CloudSource;
   #serial = '';
   readonly #listening = new Set<string>();
+  /** The switches' values as the purifier last reported them, for their Flow triggers. */
+  readonly #reported = new Map<string, unknown>();
   readonly #unsubscribes: (() => void)[] = [];
 
   override async onInit(): Promise<void> {
@@ -151,7 +154,24 @@ export default class PurifierDevice extends Homey.Device {
     for (const [capability, value] of capabilityValues(state)) {
       if (!this.hasCapability(capability)) continue;
       await this.setCapabilityValue(capability, value).catch(this.#fail);
+      await this.#triggerSwitch(capability, value);
     }
+  }
+
+  /**
+   * Fires a switch's "turned on" or "turned off" card when the purifier
+   * reports a change, whether made here, on the purifier or in the Bosch app.
+   * The first report after start fires nothing.
+   */
+  async #triggerSwitch(capability: string, value: unknown): Promise<void> {
+    const name = capability.replace(/^homecom_/, '');
+    if (!SWITCH_CARDS.includes(name)) return;
+    const before = this.#reported.get(capability);
+    this.#reported.set(capability, value);
+    if (before === undefined || before === value) return;
+    await this.homey.flow.getDeviceTriggerCard(`${name}_turned_${value === true ? 'on' : 'off'}`)
+      .trigger(this)
+      .catch(this.#fail);
   }
 
   async #updateAvailability(): Promise<void> {

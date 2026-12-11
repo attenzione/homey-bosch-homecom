@@ -9,6 +9,7 @@ import {
   modeValues,
   propertyWrite,
   PURIFIER_CAPABILITIES,
+  SWITCH_CARDS,
 } from '#lib/homey/purifier-map.js';
 
 import { describe as describeDevice } from '#lib/bacon/purifier.js';
@@ -38,6 +39,22 @@ describe('purifier capabilities', () => {
 
   it('leaves out what a model lacks', () => {
     expect(capabilitiesFor(['fan_state', 'fan_mode', 'pm25'])).toEqual(['onoff', 'fan_mode', 'measure_pm25']);
+  });
+
+  it('has a capability and all five Flow cards for each switch', () => {
+    const flow = JSON.parse(readFileSync('drivers/purifier/driver.flow.compose.json', 'utf8')) as Record<
+      string,
+      { id: string; $filter?: string }[]
+    >;
+    const cards = new Map(Object.values(flow).flat().map((c) => [c.id, c.$filter]));
+    for (const name of SWITCH_CARDS) {
+      expect(PURIFIER_CAPABILITIES).toContain(`homecom_${name}`);
+      for (
+        const id of [`${name}_turned_on`, `${name}_turned_off`, `${name}_is_on`, `turn_${name}_on`, `turn_${name}_off`]
+      ) {
+        expect(cards.get(id), id).toBe(`capabilities=homecom_${name}`);
+      }
+    }
   });
 
   it('defaults to the fan_mode values in the driver manifest', () => {
