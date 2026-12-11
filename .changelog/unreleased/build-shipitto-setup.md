@@ -1,0 +1,1 @@
+- build: update the shipitto setup to 1.2.1
