@@ -1,0 +1,3 @@
+- fix: show the firmware version the Bosch app shows in a purifier's advanced settings
+  - it is the Wi-Fi module's version (`gateway.firmwareVersion`), where the mainboard's was shown
+- feat: show a purifier's serial number and hardware version in its advanced settings

@@ -23,6 +23,9 @@ export interface SourceDevice {
   ref: string;
   /** The model name, such as "Air 4000i". */
   model: string;
+  /** The Wi-Fi module's hardware version, such as "G10-3"; the Bosch app shows this one. */
+  hardware?: string;
+  /** The Wi-Fi module's firmware version, such as "1.0.1"; the Bosch app shows this one, not the mainboard's. */
   firmware?: string;
   /** The properties the cloud provides for this device. */
   properties: readonly string[];
