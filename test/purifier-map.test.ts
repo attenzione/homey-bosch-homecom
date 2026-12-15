@@ -166,12 +166,15 @@ describe('device class', () => {
 
   it('offers the classes in the setting, the driver class by default', () => {
     const manifest = JSON.parse(readFileSync('drivers/purifier/driver.compose.json', 'utf8')) as { class: string };
-    const settings = JSON.parse(readFileSync('drivers/purifier/driver.settings.compose.json', 'utf8')) as {
-      id: string;
+    interface Setting {
+      id?: string;
       value?: string;
       values?: { id: string }[];
-    }[];
-    const setting = settings.find((s) => s.id === 'device_class')!;
+      children?: Setting[];
+    }
+    const settings = JSON.parse(readFileSync('drivers/purifier/driver.settings.compose.json', 'utf8')) as Setting[];
+    const flat = settings.flatMap((s) => s.children ?? [s]);
+    const setting = flat.find((s) => s.id === 'device_class')!;
     expect(setting.values?.map((v) => v.id)).toEqual(DEVICE_CLASSES);
     expect(setting.value).toBe(manifest.class);
     expect(DEVICE_CLASSES[0]).toBe(manifest.class);

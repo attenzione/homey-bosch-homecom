@@ -1,43 +1,51 @@
 [
   {
-    "id": "device_class",
-    "type": "dropdown",
+    "type": "group",
     "label": {
-      "en": "Device class"
+      "en": "Device"
     },
-    "hint": {
-      "en": "Homey's Schedules give fans their own group and list air purifiers only among other devices. As a fan, the purifier is a fan everywhere in Homey, voice assistants included. Flows that use the air purifier class need fixing after a change."
-    },
-    "value": "airpurifier",
-    "values": [
+    "children": [
       {
-        "id": "airpurifier",
+        "id": "device_class",
+        "type": "dropdown",
         "label": {
-          "en": "Air purifier"
-        }
+          "en": "Device class"
+        },
+        "hint": {
+          "en": "Homey's Schedules give fans their own group and list air purifiers only among other devices. As a fan, the purifier is a fan everywhere in Homey, voice assistants included. Flows that use the air purifier class need fixing after a change."
+        },
+        "value": "airpurifier",
+        "values": [
+          {
+            "id": "airpurifier",
+            "label": {
+              "en": "Air purifier"
+            }
+          },
+          {
+            "id": "fan",
+            "label": {
+              "en": "Fan"
+            }
+          }
+        ]
       },
       {
-        "id": "fan",
+        "id": "model",
+        "type": "label",
         "label": {
-          "en": "Fan"
-        }
+          "en": "Model"
+        },
+        "value": ""
+      },
+      {
+        "id": "firmware",
+        "type": "label",
+        "label": {
+          "en": "Firmware"
+        },
+        "value": ""
       }
     ]
-  },
-  {
-    "id": "model",
-    "type": "label",
-    "label": {
-      "en": "Model"
-    },
-    "value": ""
-  },
-  {
-    "id": "firmware",
-    "type": "label",
-    "label": {
-      "en": "Firmware"
-    },
-    "value": ""
   }
 ]
