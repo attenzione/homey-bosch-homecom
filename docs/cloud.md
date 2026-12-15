@@ -93,6 +93,11 @@ Under `users/{sub}/`:
 | `devices/{serial}/topics/info`                   | retained; `online`, `appliance.type`, firmware, network                                  |
 | `devices/{serial}/topics/sensor`                 | retained; `{"deviceType", "items": [ {reading} ]}`; the reading is `items[0]`            |
 
+`topics/info` describes two parts of the device. `gateway` is the Wi-Fi module: its
+`serialNumber` is the `{serial}` of the topics, and its `firmwareVersion` and `hardwareVersion`
+are the versions the Bosch app shows. `appliance` is the mainboard, with the device's `type`
+and a `serialNumber` and `firmwareVersion` of its own, which the app does not show.
+
 ## Device types
 
 `topics/info` `appliance.type`, or the sensor's `deviceType`, says what a device is:

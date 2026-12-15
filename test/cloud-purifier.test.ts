@@ -21,7 +21,8 @@ describe('cloud description', () => {
       family: 'purifier',
       ref: 'Bosch cloud',
       model: 'Air 4000i',
-      firmware: '00.00.02',
+      hardware: 'G10-3',
+      firmware: '1.0.1',
       properties: [
         'fan_state',
         'fan_mode',

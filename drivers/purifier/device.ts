@@ -134,8 +134,12 @@ export default class PurifierDevice extends Homey.Device {
     await this.#setModes(device.fanModes);
     // A capability added here gets its value now, not at the property's next change.
     await this.#apply(this.#source.state(this.#serial));
-    if (device.firmware) await this.setSettings({ firmware: device.firmware }).catch(this.#fail);
-    await this.setSettings({ model: device.model }).catch(this.#fail);
+    await this.setSettings({
+      model: device.model,
+      serial: device.serial,
+      ...(device.firmware ? { firmware: device.firmware } : {}),
+      ...(device.hardware ? { hardware: device.hardware } : {}),
+    }).catch(this.#fail);
   }
 
   /** A model whose speeds aren't low/medium/high gets its own mode list. */

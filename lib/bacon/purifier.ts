@@ -106,8 +106,10 @@ export function describe(serial: string, raw: CloudPurifier, sensorDeviceType?: 
     properties: PROPERTIES.filter(([, present]) => present(raw)).map(([p]) => p),
     fanModes: fanModesOf(raw),
   };
-  const firmware = rec(raw.info?.appliance)?.firmwareVersion;
-  if (typeof firmware === 'string') device.firmware = firmware;
+  // The Wi-Fi module's versions, which the Bosch app shows; `appliance` has the mainboard's firmware.
+  const gateway = rec(raw.info?.gateway);
+  if (typeof gateway?.hardwareVersion === 'string') device.hardware = gateway.hardwareVersion;
+  if (typeof gateway?.firmwareVersion === 'string') device.firmware = gateway.firmwareVersion;
   return device;
 }
 

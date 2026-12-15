@@ -39,10 +39,26 @@
         "value": ""
       },
       {
+        "id": "serial",
+        "type": "label",
+        "label": {
+          "en": "Serial number"
+        },
+        "value": ""
+      },
+      {
         "id": "firmware",
         "type": "label",
         "label": {
           "en": "Firmware"
+        },
+        "value": ""
+      },
+      {
+        "id": "hardware",
+        "type": "label",
+        "label": {
+          "en": "Hardware"
         },
         "value": ""
       }
