@@ -6,6 +6,8 @@ import {
   capabilitiesFor,
   capabilityValues,
   DEFAULT_MODES,
+  DEVICE_CLASSES,
+  deviceClassFor,
   modeValues,
   propertyWrite,
   PURIFIER_CAPABILITIES,
@@ -149,5 +151,32 @@ describe('writing', () => {
     for (const capability of ['measure_pm25', 'level_aqi', 'measure_hepa_filter', 'level_hepa_filter']) {
       expect(propertyWrite(capability, 1)).toBeUndefined();
     }
+  });
+});
+
+describe('device class', () => {
+  it('takes the setting when it is one the setting offers', () => {
+    expect(deviceClassFor('fan')).toBe('fan');
+    expect(deviceClassFor('airpurifier')).toBe('airpurifier');
+  });
+
+  it('keeps the air purifier class without a valid setting', () => {
+    for (const setting of [undefined, null, '', 'light', 1]) expect(deviceClassFor(setting)).toBe('airpurifier');
+  });
+
+  it('offers the classes in the setting, the driver class by default', () => {
+    const manifest = JSON.parse(readFileSync('drivers/purifier/driver.compose.json', 'utf8')) as { class: string };
+    interface Setting {
+      id?: string;
+      value?: string;
+      values?: { id: string }[];
+      children?: Setting[];
+    }
+    const settings = JSON.parse(readFileSync('drivers/purifier/driver.settings.compose.json', 'utf8')) as Setting[];
+    const flat = settings.flatMap((s) => s.children ?? [s]);
+    const setting = flat.find((s) => s.id === 'device_class')!;
+    expect(setting.values?.map((v) => v.id)).toEqual(DEVICE_CLASSES);
+    expect(setting.value).toBe(manifest.class);
+    expect(DEVICE_CLASSES[0]).toBe(manifest.class);
   });
 });
