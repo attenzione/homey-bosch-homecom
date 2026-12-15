@@ -1,1 +1,1 @@
-- fix: name the app Bosch HomeCom, without the word Easy that belongs to Bosch's own app
+- fix: name the app Bosch HomeCom, as Bosch's own app is named once installed on a phone
