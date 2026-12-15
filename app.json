@@ -508,6 +508,9 @@
           "maintenanceAction": true
         }
       },
+      "energy": {
+        "excludedByDefault": true
+      },
       "images": {
         "small": "/drivers/purifier/assets/images/small.png",
         "large": "/drivers/purifier/assets/images/large.png",
