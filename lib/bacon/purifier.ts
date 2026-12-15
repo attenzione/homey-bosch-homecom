@@ -6,7 +6,7 @@
  */
 
 import { familyOf } from './families.js';
-import { type PartialState, type SourceDevice, type Value, WriteError } from './types.js';
+import { type DeviceNetwork, type PartialState, type SourceDevice, type Value, WriteError } from './types.js';
 
 export type Doc = Record<string, unknown>;
 
@@ -110,7 +110,29 @@ export function describe(serial: string, raw: CloudPurifier, sensorDeviceType?: 
   const gateway = rec(raw.info?.gateway);
   if (typeof gateway?.hardwareVersion === 'string') device.hardware = gateway.hardwareVersion;
   if (typeof gateway?.firmwareVersion === 'string') device.firmware = gateway.firmwareVersion;
+  const network = networkOf(raw);
+  if (network) device.network = network;
   return device;
+}
+
+/** `topics/info` `network`, ready to show; undefined when it holds nothing to show. */
+function networkOf(raw: CloudPurifier): DeviceNetwork | undefined {
+  const info = rec(raw.info?.network);
+  const network: DeviceNetwork = {};
+  if (typeof info?.ssid === 'string') network.name = ssidName(info.ssid);
+  if (typeof info?.signalQuality === 'string' && info.signalQuality) {
+    network.signal = info.signalQuality[0]!.toUpperCase() + info.signalQuality.slice(1);
+  }
+  if (typeof info?.mac === 'string') network.mac = info.mac;
+  return Object.keys(network).length ? network : undefined;
+}
+
+/** The cloud sends the network's name in base64; a name that isn't base64 is shown as it comes. */
+export function ssidName(ssid: string): string {
+  const bytes = Buffer.from(ssid, 'base64');
+  if (!ssid || bytes.toString('base64') !== ssid) return ssid;
+  const name = bytes.toString('utf8');
+  return name.includes('�') ? ssid : name;
 }
 
 export function fanModeOf(reported: Doc, modes: readonly string[]): string | undefined {
