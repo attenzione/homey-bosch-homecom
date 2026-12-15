@@ -1,4 +1,7 @@
 {
+  "0.3.0": {
+    "en": "A purifier can now show in Homey as a fan, so Homey's Schedules list it with your fans. Its advanced settings show the serial number, hardware and firmware versions as the Bosch app does, and the Wi-Fi it is on; newly added purifiers start left out of Homey Energy."
+  },
   "0.2.1": {
     "en": "The app's page now invites owners of a Bosch air conditioner, dehumidifier or heat-pump water heater to help add it. Nothing changes for air purifiers."
   },

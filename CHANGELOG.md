@@ -9,6 +9,14 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.3.0] - 2026-12-15
+
+- feat: mark purifiers as left out of Homey Energy by default (#15)
+- feat: show the Wi-Fi a purifier is on in its advanced settings (#14)
+- fix: show the firmware version the Bosch app shows in a purifier's advanced settings (#13)
+- feat: show a purifier's serial number and hardware version in its advanced settings (#13)
+- feat: let a purifier show in Homey as a fan, so Homey's Schedules list it with the fans (#12)
+
 ## [0.2.1] - 2026-12-11
 
 - build: update the shipitto setup to 1.2.1 (#11)
