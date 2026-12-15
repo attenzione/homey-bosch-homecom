@@ -9,6 +9,10 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.3.1] - 2026-12-15
+
+- fix: name the app Bosch HomeCom, as Bosch's own app is named once installed on a phone (#16)
+
 ## [0.3.0] - 2026-12-15
 
 - feat: mark purifiers as left out of Homey Energy by default (#15)
