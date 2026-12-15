@@ -1,4 +1,4 @@
-# Bosch HomeCom Easy for Homey
+# Bosch HomeCom for Homey
 
 A Homey app for Bosch devices from the HomeCom Easy app, through the Bosch cloud. It
 supports air purifiers (Air 2000i, 4000i, 6000i and their `i`/`v2` variants) and has
@@ -75,7 +75,7 @@ The Bosch sign-in belongs to the Bosch app. It ends by handing over to that app,
 browser can't open, so the last step is copying an address by hand. You need a computer with
 Chrome or Edge; phones and tablets have no developer tools.
 
-1. Open **Apps › Bosch HomeCom Easy › Configure** in the Homey web app, and press **Open the
+1. Open **Apps › Bosch HomeCom › Configure** in the Homey web app, and press **Open the
    Bosch sign-in**. Open the link in a new tab.
 2. Before signing in, open the developer tools on that tab: F12 or Ctrl+Shift+I on Windows and
    Linux, ⌥⌘I on a Mac. On the **Network** tab, tick **Keep log**.
@@ -87,7 +87,7 @@ Chrome or Edge; phones and tablets have no developer tools.
 5. Paste it into the settings page within a few minutes, and press **Sign in**. The address
    works only once.
 
-Then add the purifiers: **Bosch HomeCom Easy › Air purifier**. Adding a purifier also offers
+Then add the purifiers: **Bosch HomeCom › Air purifier**. Adding a purifier also offers
 the sign-in when the app has none yet.
 
 The app keeps the login fresh by itself. If Bosch ends it (a changed password, or a long time

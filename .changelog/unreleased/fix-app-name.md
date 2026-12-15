@@ -1,0 +1,1 @@
+- fix: name the app Bosch HomeCom, as Bosch's own app is named once installed on a phone
