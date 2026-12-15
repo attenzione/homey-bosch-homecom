@@ -127,5 +127,17 @@ export function modeValues(fanModes: readonly string[]): string[] {
   return fanModes.filter((mode) => mode !== 'off');
 }
 
+/**
+ * The device classes the "Device class" setting offers
+ * (drivers/purifier/driver.settings.compose.json), the driver's own first.
+ * Homey's Schedules group fans, not air purifiers.
+ */
+export const DEVICE_CLASSES: readonly string[] = ['airpurifier', 'fan'];
+
+/** The device class for the setting's value; a device paired before the setting existed has none. */
+export function deviceClassFor(setting: unknown): string {
+  return typeof setting === 'string' && DEVICE_CLASSES.includes(setting) ? setting : DEVICE_CLASSES[0]!;
+}
+
 /** The modes `fan_mode` lists in the driver's capabilitiesOptions (drivers/purifier/driver.compose.json). */
 export const DEFAULT_MODES: readonly string[] = ['auto', 'sleep', 'low', 'medium', 'high'];

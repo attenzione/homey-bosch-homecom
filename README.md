@@ -32,6 +32,15 @@ undocumented cloud interface as the HomeCom Easy app. Bosch can change that at a
 The light ring can't be switched while the purifier sleeps, and timers can't be set while
 the schedule is on. Homey shows the purifier's reason when it refuses.
 
+### Homey Schedules
+
+Homey's Schedules give lights, climate, fans, sockets and window coverings their own groups.
+An air purifier is in none of them, so it only shows up among other devices. To schedule it
+with the fans, set **Device class** to **Fan** in the purifier's settings. The purifier
+then counts as a fan everywhere in Homey, voice assistants included, and Flows that use the
+air purifier class need fixing. Switch the Bosch weekly schedule off while a Homey schedule
+runs the purifier, so the two don't both drive it.
+
 Air conditioners and dehumidifiers in the same Bosch account are left alone for now; the
 log names them. [docs/cloud.md](docs/cloud.md) describes the cloud interface and what has
 and hasn't been verified.

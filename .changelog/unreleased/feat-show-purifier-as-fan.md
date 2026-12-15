@@ -1,0 +1,3 @@
+- feat: let a purifier show in Homey as a fan, so Homey's Schedules list it with the fans
+  - a "Device class" setting, air purifier by default, changes the class of that device
+  - the README explains the trade-off and why the Bosch weekly schedule should be off

@@ -7,6 +7,7 @@ import {
   capabilitiesFor,
   capabilityValues,
   DEFAULT_MODES,
+  deviceClassFor,
   modeValues,
   propertyWrite,
   PURIFIER_CAPABILITIES,
@@ -37,10 +38,26 @@ export default class PurifierDevice extends Homey.Device {
 
     // A failure here is logged rather than thrown: Homey would show a thrown
     // error as the device's unavailable message, in place of the real state.
+    await this.#applyClass(this.getSetting('device_class')).catch(this.#fail);
     const described = this.#source.devices().find((d) => d.serial === this.#serial);
     if (described) await this.#describe(described).catch(this.#fail);
     await this.#apply(this.#source.state(this.#serial)).catch(this.#fail);
     await this.#updateAvailability();
+  }
+
+  /** The "Device class" setting: a failure rejects the save, and Homey shows the reason. */
+  override async onSettings(
+    { newSettings, changedKeys }: { newSettings: Record<string, unknown>; changedKeys: string[] },
+  ): Promise<void> {
+    if (changedKeys.includes('device_class')) await this.#applyClass(newSettings.device_class);
+  }
+
+  /** Gives the device the class its setting asks for; Homey's Schedules list fans in their own group. */
+  async #applyClass(setting: unknown): Promise<void> {
+    const deviceClass = deviceClassFor(setting);
+    if (this.getClass() === deviceClass) return;
+    this.log(`Device class ${this.getClass()} → ${deviceClass}`);
+    await this.setClass(deviceClass);
   }
 
   override async onUninit(): Promise<void> {
