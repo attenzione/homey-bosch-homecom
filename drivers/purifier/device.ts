@@ -139,6 +139,9 @@ export default class PurifierDevice extends Homey.Device {
       serial: device.serial,
       ...(device.firmware ? { firmware: device.firmware } : {}),
       ...(device.hardware ? { hardware: device.hardware } : {}),
+      ...(device.network?.name ? { wifi_network: device.network.name } : {}),
+      ...(device.network?.signal ? { wifi_signal: device.network.signal } : {}),
+      ...(device.network?.mac ? { wifi_mac: device.network.mac } : {}),
     }).catch(this.#fail);
   }
 

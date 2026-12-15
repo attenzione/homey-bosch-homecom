@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { type CloudPurifier, decode, describe as describeDevice, type Doc, planWrite } from '#lib/bacon/purifier.js';
+import {
+  type CloudPurifier,
+  decode,
+  describe as describeDevice,
+  type Doc,
+  planWrite,
+  ssidName,
+} from '#lib/bacon/purifier.js';
 import { WriteError } from '#lib/bacon/types.js';
 import { SAMPLE_CLOUD_SERIAL, samplePurifier } from './fake-cloud.js';
 
@@ -23,6 +30,7 @@ describe('cloud description', () => {
       model: 'Air 4000i',
       hardware: 'G10-3',
       firmware: '1.0.1',
+      network: { name: 'Home', signal: 'Excellent', mac: '00:00:00:00:00:00' },
       properties: [
         'fan_state',
         'fan_mode',
@@ -45,6 +53,19 @@ describe('cloud description', () => {
     expect(describeDevice('X', { reported: {}, info: raw().info })).toBeUndefined();
     expect(describeDevice('X', raw({}, { info: { appliance: { type: 'boiler_x' } } }))).toBeUndefined();
     expect(describeDevice('X', raw({}, { info: undefined }), 'air_6000i_v2')?.model).toBe('Air 6000i v2');
+  });
+
+  it('leaves the network out when the cloud sends none', () => {
+    const { network: _network, ...info } = raw().info!;
+    expect(describeDevice('X', raw({}, { info }))?.network).toBeUndefined();
+    expect(describeDevice('X', raw({}, { info: { ...info, network: {} } }))?.network).toBeUndefined();
+  });
+
+  it('decodes the network name from base64, and keeps one that is not base64', () => {
+    expect(ssidName('SG9tZQ==')).toBe('Home');
+    expect(ssidName('8J+PoCBXaS1GaQ==')).toBe('🏠 Wi-Fi');
+    expect(ssidName('My Wi-Fi')).toBe('My Wi-Fi');
+    expect(ssidName('')).toBe('');
   });
 });
 

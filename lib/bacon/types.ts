@@ -14,6 +14,12 @@ export type Value = string | number | boolean;
 /** Property name → value; a partial state carries only what changed. */
 export type PartialState = Record<string, Value>;
 
+export interface DeviceNetwork {
+  name?: string;
+  signal?: string;
+  mac?: string;
+}
+
 /** A device as the cloud describes it. */
 export interface SourceDevice {
   /** The device's serial, the key it is addressed by. */
@@ -27,6 +33,8 @@ export interface SourceDevice {
   hardware?: string;
   /** The Wi-Fi module's firmware version, such as "1.0.1"; the Bosch app shows this one, not the mainboard's. */
   firmware?: string;
+  /** The Wi-Fi the device is on, as the Bosch app shows it: the network's name, the signal ("Excellent") and the MAC address. */
+  network?: DeviceNetwork;
   /** The properties the cloud provides for this device. */
   properties: readonly string[];
   /** The `fan_mode` values, in docs/cloud.md's order. */

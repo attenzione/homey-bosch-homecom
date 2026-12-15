@@ -63,5 +63,37 @@
         "value": ""
       }
     ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Wi-Fi"
+    },
+    "children": [
+      {
+        "id": "wifi_network",
+        "type": "label",
+        "label": {
+          "en": "Network"
+        },
+        "value": ""
+      },
+      {
+        "id": "wifi_signal",
+        "type": "label",
+        "label": {
+          "en": "Signal strength"
+        },
+        "value": ""
+      },
+      {
+        "id": "wifi_mac",
+        "type": "label",
+        "label": {
+          "en": "MAC address"
+        },
+        "value": ""
+      }
+    ]
   }
 ]

@@ -1,0 +1,3 @@
+- feat: show the Wi-Fi a purifier is on in its advanced settings
+  - the network's name, the signal strength as the Bosch app words it, and the MAC address
+  - the values follow the cloud, so a change of signal shows without a restart
