@@ -28,6 +28,10 @@ undocumented cloud interface as the HomeCom Easy app. Bosch can change that at a
 - Flow cards for the light ring, display, child lock and schedule (turned on or off, is on,
   turn on or off) and for the timers (turn off after, turn on after). Power, mode, PM2.5, air quality
   and filter life have Homey's own cards.
+- Flow cards for a purifier that went offline, came back online, or is online. A short Wi-Fi
+  drop also counts; to skip those, wait a few minutes after "went offline" and check "is online".
+- When Bosch ends the sign-in, Homey's timeline says so and the app's "The Bosch sign-in ended"
+  card starts its Flows. Signing out on the settings page does neither.
 
 The light ring can't be switched while the purifier sleeps, and timers can't be set while
 the schedule is on. Homey shows the purifier's reason when it refuses.
@@ -91,8 +95,8 @@ Then add the purifiers: **Bosch HomeCom › Air purifier**. Adding a purifier al
 the sign-in when the app has none yet.
 
 The app keeps the login fresh by itself. If Bosch ends it (a changed password, or a long time
-offline), the purifiers show "Sign in to Bosch again": use the device's **Repair** or the
-settings page. A purifier's **Repair** opens the same sign-in.
+offline), a notification on Homey's timeline says so and the purifiers show "Sign in to Bosch
+again": use the device's **Repair** or the settings page. A purifier's **Repair** opens the same sign-in.
 
 ## Help wanted: other Bosch devices
 

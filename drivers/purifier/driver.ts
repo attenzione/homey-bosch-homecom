@@ -43,6 +43,9 @@ export default class PurifierDriver extends Homey.Driver {
       }
     }
 
+    this.homey.flow.getConditionCard('is_online')
+      .registerRunListener(async (args: DeviceArgs) => args.device.online);
+
     // The mode is Homey's own `fan_mode`, with Homey's own cards. The timers
     // have no control on the device screen, only these cards: the card takes
     // hours, the capability counts minutes.

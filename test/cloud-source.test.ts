@@ -198,6 +198,25 @@ describe('CloudSource', () => {
     expect(published('/shadows/state/get')).toHaveLength(before + 1);
   });
 
+  it("reports the purifier's own online flag, and not the link to the cloud dropping", async () => {
+    await setup();
+    expect(source.online(SERIAL)).toBe(true);
+    const online: boolean[] = [];
+    source.on('online', (_serial, value) => online.push(value));
+    cloud.setOnline(SERIAL, false);
+    await waitFor(() => online.length === 1);
+    expect(source.available(SERIAL)).toBe(false);
+    expect(source.online(SERIAL)).toBe(false);
+    cloud.setOnline(SERIAL, true);
+    await waitFor(() => source.available(SERIAL));
+
+    availability.length = 0;
+    cloud.dropLinks();
+    await waitFor(() => cloud.links === 1 && availability.length === 2 && source.available(SERIAL));
+    expect(availability).toEqual([false, true]);
+    expect(online).toEqual([false, true]);
+  });
+
   it('drops purifiers that left the account', async () => {
     await setup();
     const removed: string[] = [];

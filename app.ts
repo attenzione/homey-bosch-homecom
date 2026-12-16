@@ -46,12 +46,23 @@ export default class BoschApp extends Homey.App {
     this.source.on('status', () => void this.homey.api.realtime('status', this.status()).catch(() => {}));
     this.source.on('device', () => void this.homey.api.realtime('status', this.status()).catch(() => {}));
     this.source.on('availability', () => void this.homey.api.realtime('status', this.status()).catch(() => {}));
+    this.auth.on('loggedOut', (_reason, expired) => {
+      if (expired) void this.#signInEnded();
+    });
     this.source.start();
     this.log('Bosch HomeCom started');
   }
 
   override async onUninit(): Promise<void> {
     await this.source.stop();
+  }
+
+  /** Bosch ended the login: says so on the timeline and starts the "sign-in ended" Flows. */
+  async #signInEnded(): Promise<void> {
+    await this.homey.notifications.createNotification({ excerpt: this.homey.__('notification.sign_in_ended') })
+      .catch((err: unknown) => this.error('The sign-in notification failed:', err));
+    await this.homey.flow.getTriggerCard('sign_in_ended').trigger()
+      .catch((err: unknown) => this.error('The sign-in Flow trigger failed:', err));
   }
 
   status(): AppStatus {

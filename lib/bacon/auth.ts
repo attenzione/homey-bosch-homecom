@@ -74,7 +74,8 @@ export interface CloudAuthOptions {
 export interface CloudAuthEvents {
   /** New tokens: after a login or a refresh. */
   tokens: [];
-  loggedOut: [reason: string];
+  /** `expired`: Bosch ended the login (a refused refresh); false for a sign-out made here. */
+  loggedOut: [reason: string, expired: boolean];
 }
 
 /** For logs: the first characters and the length. */
@@ -221,14 +222,14 @@ export class CloudAuth extends EventEmitter<CloudAuthEvents> {
     return this.#login !== undefined;
   }
 
-  logout(reason = 'Logged out of the Bosch account'): void {
+  logout(reason = 'Logged out of the Bosch account', expired = false): void {
     this.#tokens = undefined;
     this.#login = undefined;
     void Promise.resolve(this.#store.save(undefined)).catch((err: unknown) =>
       this.#logger.error('Removing the Bosch tokens from the configuration failed:', err)
     );
     this.#logger.info(reason);
-    this.emit('loggedOut', reason);
+    this.emit('loggedOut', reason, expired);
   }
 
   /** A valid access token, refreshed first when it has less than a minute left. */
@@ -292,7 +293,7 @@ export class CloudAuth extends EventEmitter<CloudAuthEvents> {
     if (res.ok) return body;
     const error = typeof body.error === 'string' ? body.error : `HTTP ${res.status}`;
     if (isRefresh && (res.status === 400 || res.status === 401)) {
-      this.logout(`The Bosch login has expired (${error}); log in again`);
+      this.logout(`The Bosch login has expired (${error}); log in again`, true);
       throw new AuthError(`The Bosch login has expired (${error}); log in again`, true);
     }
     throw new AuthError(`The Bosch login service refused the request (${error})`, false);

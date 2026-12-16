@@ -175,10 +175,28 @@ describe('tokens', () => {
     const store = new MemoryTokenStore({ ...cloud.login(), refresh_token: 'stale' });
     const auth = new CloudAuth({ store, logger: quietLogger(), fetch: cloud.fetch });
     const reasons: string[] = [];
-    auth.on('loggedOut', (reason) => reasons.push(reason));
+    const expired: boolean[] = [];
+    auth.on('loggedOut', (reason, wasExpired) => {
+      reasons.push(reason);
+      expired.push(wasExpired);
+    });
     await expect(auth.refresh()).rejects.toMatchObject({ needsLogin: true });
     expect(auth.loggedIn).toBe(false);
     expect(store.tokens).toBeUndefined();
     expect(reasons[0]).toMatch(/expired \(invalid_grant\); log in again/);
+    expect(expired).toEqual([true]);
+  });
+
+  it('tells a sign-out made here from an expired login', () => {
+    const cloud = new FakeCloud();
+    const auth = new CloudAuth({
+      store: new MemoryTokenStore(cloud.login()),
+      logger: quietLogger(),
+      fetch: cloud.fetch,
+    });
+    const expired: boolean[] = [];
+    auth.on('loggedOut', (_reason, wasExpired) => expired.push(wasExpired));
+    auth.logout();
+    expect(expired).toEqual([false]);
   });
 });
