@@ -47,5 +47,8 @@
     "stopped": "Stopped",
     "sign_out": "Sign out",
     "sign_out_confirm": "Sign out of the Bosch account? Every Bosch device in Homey goes offline until you sign in again."
+  },
+  "notification": {
+    "sign_in_ended": "Bosch ended the sign-in, so your purifiers are offline in Homey. Sign in again: **Apps › Bosch HomeCom › Configure**."
   }
 }

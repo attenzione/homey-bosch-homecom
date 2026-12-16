@@ -74,6 +74,15 @@
   "flow": {
     "triggers": [
       {
+        "title": {
+          "en": "The Bosch sign-in ended"
+        },
+        "hint": {
+          "en": "Bosch ended the app's sign-in, for example after a password change. The purifiers stay offline until you sign in again. Signing out on the settings page doesn't start this."
+        },
+        "id": "sign_in_ended"
+      },
+      {
         "id": "light_ring_turned_on",
         "title": {
           "en": "The light ring turned on"
@@ -176,6 +185,35 @@
             "filter": "driver_id=purifier&capabilities=homecom_schedule"
           }
         ]
+      },
+      {
+        "id": "went_offline",
+        "title": {
+          "en": "The purifier went offline"
+        },
+        "hint": {
+          "en": "The purifier lost its connection to the Bosch cloud, for example when it is unplugged or off Wi-Fi."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier"
+          }
+        ]
+      },
+      {
+        "id": "came_online",
+        "title": {
+          "en": "The purifier came back online"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier"
+          }
+        ]
       }
     ],
     "conditions": [
@@ -228,6 +266,22 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=purifier&capabilities=homecom_schedule"
+          }
+        ]
+      },
+      {
+        "id": "is_online",
+        "title": {
+          "en": "The purifier !{{is|isn't}} online"
+        },
+        "hint": {
+          "en": "To skip short Wi-Fi drops, wait a few minutes after \"The purifier went offline\" and then check this."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=purifier"
           }
         ]
       }

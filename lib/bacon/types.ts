@@ -56,6 +56,11 @@ export interface SourceEvents {
   /** Values that changed. */
   state: [serial: string, state: PartialState];
   availability: [serial: string, available: boolean];
+  /**
+   * The device's own `online` flag (`topics/info`) changed, or arrived for the first
+   * time. Unlike `availability`, the link to the cloud dropping doesn't change it.
+   */
+  online: [serial: string, online: boolean];
   status: [];
 }
 
@@ -73,6 +78,8 @@ export interface DeviceSource extends EventEmitter<SourceEvents> {
   /** The latest known values of a device; empty when unknown. */
   state(serial: string): PartialState;
   available(serial: string): boolean;
+  /** The device's own `online` flag; undefined until the cloud has sent it. */
+  online(serial: string): boolean | undefined;
   /** Writes one property and resolves once the device confirms it; rejects with a WriteError. */
   set(serial: string, property: string, value: Value): Promise<void>;
   /** Reads the device's state again; changes arrive as `state` events. */

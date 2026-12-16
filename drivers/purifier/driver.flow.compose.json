@@ -55,6 +55,21 @@
         "en": "The schedule turned off"
       },
       "$filter": "capabilities=homecom_schedule"
+    },
+    {
+      "id": "went_offline",
+      "title": {
+        "en": "The purifier went offline"
+      },
+      "hint": {
+        "en": "The purifier lost its connection to the Bosch cloud, for example when it is unplugged or off Wi-Fi."
+      }
+    },
+    {
+      "id": "came_online",
+      "title": {
+        "en": "The purifier came back online"
+      }
     }
   ],
   "conditions": [
@@ -85,6 +100,15 @@
         "en": "The schedule !{{is|isn't}} on"
       },
       "$filter": "capabilities=homecom_schedule"
+    },
+    {
+      "id": "is_online",
+      "title": {
+        "en": "The purifier !{{is|isn't}} online"
+      },
+      "hint": {
+        "en": "To skip short Wi-Fi drops, wait a few minutes after \"The purifier went offline\" and then check this."
+      }
     }
   ],
   "actions": [

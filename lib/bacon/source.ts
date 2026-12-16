@@ -66,6 +66,8 @@ interface Entry {
   device?: SourceDevice;
   state: PartialState;
   available: boolean;
+  /** `topics/info` `online` as last emitted. */
+  online?: boolean;
   lastOn?: string;
   queue: Promise<unknown>;
   /** The link the shadows were last asked on; they are asked once the appliance is known to be supported. */
@@ -172,6 +174,11 @@ export class CloudSource extends EventEmitter<SourceEvents> implements DeviceSou
 
   available(serial: string): boolean {
     return this.#entries.get(serial)?.available ?? false;
+  }
+
+  online(serial: string): boolean | undefined {
+    const entry = this.#entries.get(serial);
+    return entry?.device ? entry.online : undefined;
   }
 
   async set(serial: string, property: string, value: Value): Promise<void> {
@@ -518,7 +525,12 @@ export class CloudSource extends EventEmitter<SourceEvents> implements DeviceSou
       entry.state = { ...entry.state, ...changed };
       this.emit('state', entry.serial, changed);
     }
-    const available = this.#link !== undefined && entry.raw.info?.online === true;
+    const online = entry.raw.info?.online;
+    if (typeof online === 'boolean' && online !== entry.online) {
+      entry.online = online;
+      this.emit('online', entry.serial, online);
+    }
+    const available = this.#link !== undefined && online === true;
     if (available !== entry.available) {
       entry.available = available;
       this.emit('availability', entry.serial, available);

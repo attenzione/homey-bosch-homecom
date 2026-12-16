@@ -1,0 +1,8 @@
+{
+  "title": {
+    "en": "The Bosch sign-in ended"
+  },
+  "hint": {
+    "en": "Bosch ended the app's sign-in, for example after a password change. The purifiers stay offline until you sign in again. Signing out on the settings page doesn't start this."
+  }
+}

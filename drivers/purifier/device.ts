@@ -26,7 +26,14 @@ export default class PurifierDevice extends Homey.Device {
   readonly #listening = new Set<string>();
   /** The switches' values as the purifier last reported them, for their Flow triggers. */
   readonly #reported = new Map<string, unknown>();
+  /** The purifier's own online flag as last reported, for its Flow triggers. */
+  #online?: boolean;
   readonly #unsubscribes: (() => void)[] = [];
+
+  /** The purifier's own online flag, as the "went offline" and "came back online" triggers read it. */
+  get online(): boolean {
+    return this.#source.online(this.#serial) === true;
+  }
 
   override async onInit(): Promise<void> {
     const app = this.homey.app as BoschApp;
@@ -34,6 +41,7 @@ export default class PurifierDevice extends Homey.Device {
     this.#serial = String((this.getData() as { id?: unknown }).id);
 
     this.#listen();
+    this.#online = this.#source.online(this.#serial);
     this.#subscribe();
 
     // A failure here is logged rather than thrown: Homey would show a thrown
@@ -83,17 +91,22 @@ export default class PurifierDevice extends Homey.Device {
     const onRemoved = (serial: string) => {
       if (mine(serial)) void this.#updateAvailability().catch(this.#fail);
     };
+    const onOnline = (serial: string, online: boolean) => {
+      if (mine(serial)) void this.#triggerOnline(online).catch(this.#fail);
+    };
     const onStatus = () => void this.#updateAvailability().catch(this.#fail);
     source.on('device', onDevice);
     source.on('state', onState);
     source.on('availability', onAvailability);
     source.on('removed', onRemoved);
+    source.on('online', onOnline);
     source.on('status', onStatus);
     this.#unsubscribes.push(
       () => source.off('device', onDevice),
       () => source.off('state', onState),
       () => source.off('availability', onAvailability),
       () => source.off('removed', onRemoved),
+      () => source.off('online', onOnline),
       () => source.off('status', onStatus),
     );
   }
@@ -196,6 +209,19 @@ export default class PurifierDevice extends Homey.Device {
     await this.homey.flow.getDeviceTriggerCard(`${name}_turned_${value === true ? 'on' : 'off'}`)
       .trigger(this)
       .catch(this.#fail);
+  }
+
+  /**
+   * Fires "went offline" or "came back online" when the purifier's own online
+   * flag changes. The first report after start fires nothing, and neither does
+   * the link to the cloud dropping: that doesn't change the flag.
+   */
+  async #triggerOnline(online: boolean): Promise<void> {
+    const before = this.#online;
+    this.#online = online;
+    if (before === undefined || before === online) return;
+    this.log(online ? 'The purifier came back online' : 'The purifier went offline');
+    await this.homey.flow.getDeviceTriggerCard(online ? 'came_online' : 'went_offline').trigger(this);
   }
 
   async #updateAvailability(): Promise<void> {

@@ -97,6 +97,10 @@ Under `users/{sub}/`:
 `serialNumber` is the `{serial}` of the topics, and its `firmwareVersion` and `hardwareVersion`
 are the versions the Bosch app shows. `appliance` is the mainboard, with the device's `type`
 and a `serialNumber` and `firmwareVersion` of its own, which the app does not show.
+`online` is whether the purifier itself is connected to the cloud. The client reports it on
+its own (`online` events), apart from availability, which is also false while the client's
+link to the broker is down; a reconnect re-delivers the retained `topics/info` and so reports
+no change.
 `network` is the Wi-Fi the module is on: `ssid` (the network's name, in base64), `mac`, and
 `signalQuality` as a word (`excellent`). The Air 4000i sends no `signalStrength` number.
 
