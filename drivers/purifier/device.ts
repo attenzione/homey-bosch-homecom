@@ -30,9 +30,9 @@ export default class PurifierDevice extends Homey.Device {
   #online?: boolean;
   readonly #unsubscribes: (() => void)[] = [];
 
-  /** Whether Homey reaches the purifier now: signed in, connected, and the purifier online. */
+  /** The purifier's own online flag, as the "went offline" and "came back online" triggers read it. */
   get online(): boolean {
-    return this.#source.available(this.#serial);
+    return this.#source.online(this.#serial) === true;
   }
 
   override async onInit(): Promise<void> {
