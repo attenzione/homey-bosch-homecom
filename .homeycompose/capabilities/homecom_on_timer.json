@@ -3,7 +3,8 @@
   "title": {
     "en": "On timer"
   },
-  "uiComponent": null,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/homecom_timer.svg",
   "getable": true,
   "setable": true,
   "insights": false,
@@ -15,6 +16,6 @@
   "step": 60,
   "decimals": 0,
   "desc": {
-    "en": "Turns the purifier on after this many minutes; 0 for no timer."
+    "en": "The minutes left until the purifier turns on; 0 when no timer runs. Set it from a Flow."
   }
 }

@@ -21,13 +21,17 @@ undocumented cloud interface as the HomeCom Easy app. Bosch can change that at a
   - PM2.5, air quality, filter life and filter status (warning below 30 %, critical below 10 %)
   - filter reset, as a maintenance action
   - light ring, display, child lock and the weekly schedule's on/off
-  - on and off timers, in hours, from Flows only
+  - on and off timers, set in hours from Flows, with the minutes left shown on the device
 - A model only gets the controls the cloud says it has.
 - Changes made on the purifier or in the Bosch app show up within seconds: the cloud
   pushes them, nothing is polled.
 - Flow cards for the light ring, display, child lock and schedule (turned on or off, is on,
-  turn on or off) and for the timers (turn off after, turn on after). Power, mode, PM2.5, air quality
-  and filter life have Homey's own cards.
+  turn on or off) and for the timers (turn off after, turn on after, is running). Power, mode,
+  PM2.5, air quality and filter life have Homey's own cards.
+- A timed mode, from Flows: "Run on [mode] for [minutes] minutes, then go back" runs the
+  purifier in any of its modes, then takes it back to the mode it was in, or off. Changing the
+  mode or turning it off in the meantime cancels the way back. It outlives a restart of the
+  app, and comes with "End the timed mode now" and "A timed mode is running".
 - Flow cards for a purifier that went offline, came back online, or is online. A short Wi-Fi
   drop also counts; to skip those, wait a few minutes after "went offline" and check "is online".
 - When Bosch ends the sign-in, Homey's timeline says so and the app's "The Bosch sign-in ended"

@@ -13,6 +13,11 @@ interface TimerArgs extends DeviceArgs {
   hours: number;
 }
 
+interface TimedModeArgs extends DeviceArgs {
+  mode: { id: string; name: string };
+  minutes: number;
+}
+
 interface PairDevice {
   name: string;
   data: { id: string };
@@ -54,7 +59,25 @@ export default class PurifierDriver extends Homey.Driver {
         .registerRunListener(async (args: TimerArgs) => {
           await args.device.triggerCapabilityListener(`homecom_${timer}`, Math.round(args.hours) * 60);
         });
+      this.homey.flow.getConditionCard(`${timer}_is_running`)
+        .registerRunListener(async (args: DeviceArgs) =>
+          Number(args.device.getCapabilityValue(`homecom_${timer}`)) > 0
+        );
     }
+
+    // A timed mode: the purifier's own modes to choose from, and the way back after it.
+    this.homey.flow.getActionCard('run_mode_for')
+      .registerArgumentAutocompleteListener('mode', async (query: string, args: DeviceArgs) => {
+        const text = query.trim().toLowerCase();
+        return args.device.modeChoices().filter((mode) => mode.name.toLowerCase().includes(text));
+      })
+      .registerRunListener(async (args: TimedModeArgs) => {
+        await args.device.runModeFor(args.mode.id, Math.round(args.minutes));
+      });
+    this.homey.flow.getActionCard('end_timed_mode')
+      .registerRunListener(async (args: DeviceArgs) => args.device.endTimedMode());
+    this.homey.flow.getConditionCard('timed_mode_is_running')
+      .registerRunListener(async (args: DeviceArgs) => args.device.timedModeRunning);
   }
 
   override async onPair(session: Homey.Driver.PairSession): Promise<void> {
