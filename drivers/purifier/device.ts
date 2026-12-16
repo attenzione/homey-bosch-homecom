@@ -13,6 +13,18 @@ import {
   PURIFIER_CAPABILITIES,
   SWITCH_CARDS,
 } from '#lib/homey/purifier-map.js';
+import {
+  afterFailure,
+  MAX_TIMED_FAILURES,
+  startTimedMode,
+  stillInMode,
+  storedTimedMode,
+  TIMED_MODE_KEY,
+  TIMED_RETRY_MS,
+  type TimedMode,
+  validMinutes,
+  wayBack,
+} from '#lib/homey/timed-mode.js';
 
 /**
  * One Bosch air purifier. It only translates: the cloud source's property
@@ -29,6 +41,10 @@ export default class PurifierDevice extends Homey.Device {
   /** The purifier's own online flag as last reported, for its Flow triggers. */
   #online?: boolean;
   readonly #unsubscribes: (() => void)[] = [];
+  /** Ends the timed mode (lib/homey/timed-mode.ts). */
+  #timedTimer?: NodeJS.Timeout;
+  /** The timed mode ended while the purifier was out of reach: it goes back once it is reachable. */
+  #timedDue = false;
 
   /** The purifier's own online flag, as the "went offline" and "came back online" triggers read it. */
   get online(): boolean {
@@ -51,6 +67,110 @@ export default class PurifierDevice extends Homey.Device {
     if (described) await this.#describe(described).catch(this.#fail);
     await this.#apply(this.#source.state(this.#serial)).catch(this.#fail);
     await this.#updateAvailability();
+    // A timed mode from before a restart ends when it was due, or now when that has passed.
+    const timed = this.#timedMode();
+    if (timed) this.#scheduleTimed(timed);
+  }
+
+  /** Whether a timed mode is running. */
+  get timedModeRunning(): boolean {
+    return this.#timedMode() !== undefined;
+  }
+
+  /** The modes `fan_mode` offers now, for the timed mode card's choice. */
+  modeChoices(): { id: string; name: string }[] {
+    return this.#modeIds().map((id) => ({ id, name: this.#modeTitle(id) }));
+  }
+
+  /**
+   * Runs the purifier in a mode for a while, then takes it back to what it
+   * was doing: the mode it was in, or off. Changing the mode or turning it off
+   * in the meantime drops the way back.
+   */
+  async runModeFor(mode: string, minutes: number): Promise<void> {
+    if (!this.hasCapability('fan_mode')) throw new Error(this.homey.__('timed_mode.no_modes'));
+    if (!validMinutes(minutes)) throw new Error(this.homey.__('timed_mode.no_minutes'));
+    const previous = this.#timedMode();
+    const run = startTimedMode(this.#source.state(this.#serial), previous, mode, minutes, Date.now());
+    // Dropped during the write, so the write's own report isn't taken for someone else's change.
+    await this.#dropTimed();
+    try {
+      await this.triggerCapabilityListener('fan_mode', mode);
+    } catch (err) {
+      if (previous) await this.#keepTimed(previous);
+      throw err;
+    }
+    await this.#keepTimed(run);
+    this.log(`Timed mode: ${mode} for ${minutes} min, then ${run.back}`);
+  }
+
+  /** Ends the timed mode now and takes the purifier back; nothing when none runs. */
+  async endTimedMode(): Promise<void> {
+    const run = this.#timedMode();
+    if (run) await this.#goBack(run);
+  }
+
+  #timedMode(): TimedMode | undefined {
+    return storedTimedMode(this.getStoreValue(TIMED_MODE_KEY));
+  }
+
+  async #keepTimed(run: TimedMode): Promise<void> {
+    await this.setStoreValue(TIMED_MODE_KEY, run);
+    this.#scheduleTimed(run);
+  }
+
+  async #dropTimed(): Promise<void> {
+    this.homey.clearTimeout(this.#timedTimer);
+    this.#timedTimer = undefined;
+    this.#timedDue = false;
+    if (this.#timedMode()) await this.unsetStoreValue(TIMED_MODE_KEY);
+  }
+
+  #scheduleTimed(run: TimedMode, delay = run.until - Date.now()): void {
+    this.homey.clearTimeout(this.#timedTimer);
+    this.#timedTimer = this.homey.setTimeout(() => {
+      this.#timedTimer = undefined;
+      if (this.#source.available(this.#serial)) void this.#goBack(run).catch(this.#fail);
+      else this.#timedDue = true;
+    }, Math.max(0, delay));
+  }
+
+  /** Ends the timed mode, and takes the purifier back unless someone changed its mode since. */
+  async #goBack(run: TimedMode): Promise<void> {
+    await this.#dropTimed();
+    if (!stillInMode(run, this.#source.state(this.#serial))) {
+      this.log('Timed mode ended; the mode was changed meanwhile, so it stays');
+      return;
+    }
+    const back = wayBack(run);
+    this.log(`Timed mode ended; back to ${run.back}`);
+    try {
+      await this.triggerCapabilityListener(back.capability, back.value);
+    } catch (err) {
+      // The way back is kept and tried again, up to a limit; a timed mode started meanwhile wins.
+      if (!this.#timedMode()) {
+        const retry = afterFailure(run);
+        if (retry) {
+          this.log(`Timed mode: going back failed; trying again in ${TIMED_RETRY_MS / 1000} s`);
+          await this.setStoreValue(TIMED_MODE_KEY, retry);
+          this.#scheduleTimed(retry, TIMED_RETRY_MS);
+        } else {
+          this.log(
+            `Timed mode: going back failed ${MAX_TIMED_FAILURES} times; giving up, so the purifier stays in ${run.mode}`,
+          );
+        }
+      }
+      throw err;
+    }
+  }
+
+  /** A mode change made elsewhere during a timed mode drops its way back. */
+  async #checkTimed(state: PartialState): Promise<void> {
+    if (!('fan_state' in state) && !('fan_mode' in state)) return;
+    const run = this.#timedMode();
+    if (!run || stillInMode(run, this.#source.state(this.#serial))) return;
+    this.log('Timed mode dropped: the mode was changed');
+    await this.#dropTimed();
   }
 
   /** The "Device class" setting: a failure rejects the save, and Homey shows the reason. */
@@ -70,10 +190,12 @@ export default class PurifierDevice extends Homey.Device {
 
   override async onUninit(): Promise<void> {
     this.#unsubscribeAll();
+    this.homey.clearTimeout(this.#timedTimer);
   }
 
   override async onDeleted(): Promise<void> {
     this.#unsubscribeAll();
+    this.homey.clearTimeout(this.#timedTimer);
   }
 
   #subscribe(): void {
@@ -193,6 +315,7 @@ export default class PurifierDevice extends Homey.Device {
       await this.setCapabilityValue(capability, value).catch(this.#fail);
       await this.#triggerSwitch(capability, value);
     }
+    await this.#checkTimed(state);
   }
 
   /**
@@ -231,6 +354,8 @@ export default class PurifierDevice extends Homey.Device {
       await this.setUnavailable(this.homey.__('device.sign_in'));
     } else if (source.available(this.#serial)) {
       await this.setAvailable();
+      const due = this.#timedMode();
+      if (this.#timedDue && due) void this.#goBack(due).catch(this.#fail);
     } else if (source.status.state !== 'running') {
       await this.setUnavailable(source.status.message ?? this.homey.__('device.connecting'));
     } else if (!source.devices().some((d) => d.serial === this.#serial)) {

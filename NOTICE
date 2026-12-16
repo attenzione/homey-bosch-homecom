@@ -12,5 +12,5 @@ HomeCom Easy are trademarks of Robert Bosch GmbH. This app is a community app: i
 made, endorsed or supported by Bosch.
 
 The capability icons (assets/capabilities/) are Material Symbols by Google (outlined, weight
-300: light_mode, pin, lock_person, event_repeat), licensed under the Apache License 2.0
+300: light_mode, pin, lock_person, event_repeat, timer), licensed under the Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0).

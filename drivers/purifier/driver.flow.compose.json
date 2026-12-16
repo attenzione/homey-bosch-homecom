@@ -109,6 +109,30 @@
       "hint": {
         "en": "To skip short Wi-Fi drops, wait a few minutes after \"The purifier went offline\" and then check this."
       }
+    },
+    {
+      "id": "off_timer_is_running",
+      "title": {
+        "en": "The off timer !{{is|isn't}} running"
+      },
+      "$filter": "capabilities=homecom_off_timer"
+    },
+    {
+      "id": "on_timer_is_running",
+      "title": {
+        "en": "The on timer !{{is|isn't}} running"
+      },
+      "$filter": "capabilities=homecom_on_timer"
+    },
+    {
+      "id": "timed_mode_is_running",
+      "title": {
+        "en": "A timed mode !{{is|isn't}} running"
+      },
+      "hint": {
+        "en": "A mode started with \"Run on a mode for a while, then go back\", until it ends."
+      },
+      "$filter": "capabilities=fan_mode"
     }
   ],
   "actions": [
@@ -238,6 +262,54 @@
           "step": 1
         }
       ]
+    },
+    {
+      "id": "run_mode_for",
+      "title": {
+        "en": "Run on a mode for a while, then go back"
+      },
+      "titleFormatted": {
+        "en": "Run on [[mode]] for [[minutes]] minutes, then go back"
+      },
+      "hint": {
+        "en": "Afterwards the purifier goes back to the mode it was in, or off if it was off. Changing its mode or turning it off in the meantime cancels the way back. Starting another one keeps the first one's way back."
+      },
+      "$filter": "capabilities=fan_mode",
+      "args": [
+        {
+          "type": "autocomplete",
+          "name": "mode",
+          "title": {
+            "en": "Mode"
+          },
+          "placeholder": {
+            "en": "High"
+          }
+        },
+        {
+          "type": "number",
+          "name": "minutes",
+          "title": {
+            "en": "Minutes"
+          },
+          "placeholder": {
+            "en": "30"
+          },
+          "min": 1,
+          "max": 1440,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "end_timed_mode",
+      "title": {
+        "en": "End the timed mode now"
+      },
+      "hint": {
+        "en": "The purifier goes back to the mode it was in before the timed mode, or off. Nothing happens when no timed mode runs."
+      },
+      "$filter": "capabilities=fan_mode"
     }
   ]
 }

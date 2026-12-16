@@ -50,5 +50,9 @@
   },
   "notification": {
     "sign_in_ended": "Bosch ended the sign-in, so your purifiers are offline in Homey. Sign in again: **Apps › Bosch HomeCom › Configure**."
+  },
+  "timed_mode": {
+    "no_modes": "This purifier has no modes to choose from.",
+    "no_minutes": "Give the timed mode between 1 and 1440 minutes."
   }
 }
