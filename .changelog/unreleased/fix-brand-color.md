@@ -1,0 +1,3 @@
+- fix: use the blue of the HomeCom Easy icon as the brand color
+  - the white icons stand out more against the darker blue
+  - `docs/brand-colors.png` keeps the comparison the color was picked from
