@@ -1,0 +1,6 @@
+- fix: bring the App Store page in line with Homey's guidelines
+  - the store image is a photo of a Bosch purifier at home instead of a logo
+  - the description is a tagline: "Clean air that takes care of itself"
+  - the app icon is the house symbol alone, so it stays readable at small sizes
+  - the store text is two short paragraphs, without the full feature list
+  - the purifier's icon has fewer, thicker grille lines and a simpler logo, so they stay clear at small sizes
