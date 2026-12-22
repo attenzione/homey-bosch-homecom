@@ -9,6 +9,15 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.4.0] - 2026-12-22
+
+- chore: update @babel/runtime (7.29.17 → 7.29.20) (#20)
+- chore: update dependencies (39) (#19)
+- docs: record that the Bosch cloud sends no signal for the purifier's clean-the-sensor icon (#21)
+- feat: run a purifier in a mode for a while from a Flow, then put it back as it was (#18)
+- feat: show the minutes left on the off and on timers on the device, with "is running" conditions (#18)
+- feat: tell people when Bosch ends the sign-in, and let Flows react to a purifier going offline (#17)
+
 ## [0.3.1] - 2026-12-15
 
 - fix: name the app Bosch HomeCom, as Bosch's own app is named once installed on a phone (#16)
