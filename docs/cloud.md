@@ -158,6 +158,11 @@ Devices of other families get nothing asked of them.
 `items[0]`: `airQuality` 1–4, `pm2_5` (also `pm2.5`) in µg/m³, `filterCapacity` 0–100 %. The
 Air 4000i reports no temperature, humidity or TVOC.
 
+The purifier's icon that asks for its sensor to be cleaned has no field or topic of its own: on
+2026-12-19, while the icon was showing, a capture of everything under `users/{sub}/` held the
+same topics and the same fields as on 2026-11-30, before it appeared. `pm2_5` kept reporting
+as usual (1–8 µg/m³).
+
 ### Properties
 
 `lib/bacon/purifier.ts` turns the shadows into these properties, which the Homey device maps to
@@ -188,4 +193,7 @@ known.
 - Whether the one-login-session-per-account limit reported for air conditioners also applies to
   purifiers.
 - `onTimer` writes, `filterReset`, `airQuality` 3 and 4.
+- Where the icon to clean the sensor comes from. The capture above was not timed with
+  HomeCom Easy in use, so a request only that app makes may have been missed, and the claiming
+  service's HTTP API was not searched for one.
 - Air conditioner and dehumidifier fields: documented by homecom_alt, not seen here.

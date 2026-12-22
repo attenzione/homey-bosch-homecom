@@ -1,0 +1,3 @@
+- docs: record that the Bosch cloud sends no signal for the purifier's clean-the-sensor icon
+  - a capture taken while the icon was showing held the same topics and fields as before
+  - whether HomeCom Easy asks for it some other way is listed as unverified
