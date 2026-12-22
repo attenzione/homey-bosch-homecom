@@ -5,11 +5,10 @@ The driver icon (drivers/purifier/assets/icon.svg) is drawn for this app after t
 Air 4000i. The driver's images (drivers/purifier/assets/images/) show Bosch's product photo of
 the Air 2000, Air 4000 and Air 6000 purifiers.
 
-The app's store images (assets/images/) show the icon of Bosch's HomeCom Easy app, and the
-app icon (assets/icon.svg) is drawn after its house symbol, with the Bosch wordmark
-from Wikimedia Commons (File:Bosch-logo.svg, public domain as a text logo). Bosch, the Bosch logo and
-HomeCom Easy are trademarks of Robert Bosch GmbH. This app is a community app: it is not
-made, endorsed or supported by Bosch.
+The app's store images (assets/images/) show a Bosch Home Comfort photo of the Air 4000, and the
+app icon (assets/icon.svg) is drawn after the house symbol of Bosch's HomeCom Easy app. Bosch, the
+Bosch logo and HomeCom Easy are trademarks of Robert Bosch GmbH. This app is a community app: it is
+not made, endorsed or supported by Bosch.
 
 The capability icons (assets/capabilities/) are Material Symbols by Google (outlined, weight
 300: light_mode, pin, lock_person, event_repeat, timer), licensed under the Apache License 2.0
