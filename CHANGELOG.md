@@ -9,6 +9,10 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.4.1] - 2026-12-22
+
+- fix: bring the App Store page in line with Homey's guidelines (#22)
+
 ## [0.4.0] - 2026-12-22
 
 - chore: update @babel/runtime (7.29.17 → 7.29.20) (#20)
