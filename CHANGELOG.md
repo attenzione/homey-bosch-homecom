@@ -9,6 +9,10 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.4.2] - 2026-12-22
+
+- fix: center the house in the app icon, so it no longer sits low (#23)
+
 ## [0.4.1] - 2026-12-22
 
 - fix: bring the App Store page in line with Homey's guidelines (#22)
