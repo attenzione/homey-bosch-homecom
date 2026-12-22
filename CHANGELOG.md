@@ -9,6 +9,10 @@ carrying its type as a prefix, and this project adheres to [Semantic Versioning]
 
 _Incoming fragments: see [.changelog/unreleased/](.changelog/unreleased/)_
 
+## [0.4.3] - 2026-12-22
+
+- fix: use the blue of the HomeCom Easy icon as the brand color (#24)
+
 ## [0.4.2] - 2026-12-22
 
 - fix: center the house in the app icon, so it no longer sits low (#23)
