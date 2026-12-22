@@ -1,0 +1,1 @@
+- fix: center the house in the app icon, so it no longer sits low
